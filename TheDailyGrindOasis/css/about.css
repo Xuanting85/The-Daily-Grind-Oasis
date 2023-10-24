@@ -1,0 +1,17 @@
+header {
+    text-align: center;
+}
+
+#description {
+    padding: 0 1em;
+}
+
+.form-group > label {
+    font-weight: bold;
+}
+
+.form-control {
+    border: none !important;
+    background-color: #F1F1F1 !important;
+    border-radius: 1rem !important;
+}

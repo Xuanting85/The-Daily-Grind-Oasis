@@ -1,0 +1,48 @@
+@font-face {
+    font-family: "San Francisco";
+    font-weight: 400;
+    src: url("https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-regular-webfont.woff");
+}
+
+.navbar {
+    font-family: "San Francisco";
+    background-color: #36383b;
+}
+
+.logo {
+    width: 2em;
+}
+
+.nav-link > button {
+    background-color: grey;
+}
+
+.nav-link {
+    color: white !important;
+    font-size: 0.9em;
+    font-weight: bold;
+}
+
+.nav-item:not(.active):after {
+    display: block;
+    content: '';
+    border-bottom: 0.2em solid white;  
+    transform: scaleX(0);  
+    transition: transform .25s ease-in-out;
+}
+
+.nav-item:not(.active):hover::after { 
+    transform: scaleX(1); 
+}
+
+.nav-item:not(.active).fromRight::after{ 
+    transform-origin:100% 50%; 
+}
+
+.nav-item:not(.active).fromLeft::after{  
+    transform-origin:  0% 50%; 
+}
+
+.nav-link > i {
+    margin-right: 0.2em;
+}
