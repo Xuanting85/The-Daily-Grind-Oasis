@@ -1,0 +1,16 @@
+/* Style for entire footer */
+footer {
+    background-color: #36383b;
+    color: #ffffff;
+    text-align: center;
+}
+
+/* Style for copyright section */
+footer .text-center {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Style for company's copyright link  */
+footer .text-center a {
+    color: #ffffff;
+}

@@ -12,7 +12,7 @@
     <?php include "includes/nav.inc.php" ?>
 
     <header class="mt-4">
-        <img src="images/logo.png" alt="The Daily Grind Oasis Logo">
+        <img src="images/logo_coname.png" alt="The Daily Grind Oasis Logo">
     </header>
 
     <main class="container">
