@@ -50,7 +50,6 @@
             <span class="sr-only">Next</span>
         </a>
     </div>
-    
     <?php include "includes/footer.inc.php"; ?>
 </body>
 
