@@ -1,0 +1,59 @@
+header {
+    text-align: center;
+}
+
+header > img {
+    width: 7em;
+}
+
+header > h2 {
+    margin-top: 0.5em;
+}
+
+.error {
+    background-color: #F7B398;
+    border: 2px solid red;
+}
+
+.error > ul > li {
+    color: #BB3500;
+}
+
+form {
+    width: 30em;
+}
+
+.form-group > label {
+    font-weight: bold;
+}
+
+.form-control {
+    border: none !important;
+    background-color: #F1F1F1 !important;
+    border-radius: 1rem !important;
+    padding: 1.5rem;
+}
+
+input:focus {
+    outline: none;
+}
+
+#submitBtn {
+    margin-top: 1em;
+    text-align: center;
+}
+
+header > p {
+    text-align: center;
+}
+
+.disclaimer {
+    color: red;
+    font-size: 0.8em;
+}
+
+.errorMsg {
+    color: red;
+    font-size: 0.8em;
+    display: none;
+}
