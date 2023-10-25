@@ -2,13 +2,13 @@
 <html lang="en">
 
 <head>
-    <?php include "head.inc.php"; ?>
+    <?php include "includes/head.inc.php"; ?>
     <link rel="stylesheet" href="css/main.css">
     <title>The Daily Grind Oasis - Home</title>
 </head>
 
 <body>
-    <?php include "nav.inc.php" ?>
+    <?php include "includes/nav.inc.php" ?>
 
     <div id="carouselExampleControls" class="carousel slide" data-ride="carousel">
         <div class="carousel-inner">
@@ -32,7 +32,7 @@
         </a>
     </div>
 
-    <?php include "footer.inc.php"; ?>
+    <?php include "includes/footer.inc.php"; ?>
 </body>
 
 </html>
