@@ -1,11 +1,11 @@
 <head>
-    <?php include "head.inc.php"; ?>
+    <?php include "includes/head.inc.php"; ?>
     <link rel="stylesheet" href="css/about.css">
     <title>The Daily Grind Oasis - About Us</title>
 </head>
 
 <body>
-    <?php include "nav.inc.php" ?>
+    <?php include "includes/nav.inc.php" ?>
 
     <header class="mt-4">
         <h2>About Us</h2>
@@ -96,5 +96,5 @@
         </div>
     </main>
 
-    <?php include "footer.inc.php"; ?>
+    <?php include "includes/footer.inc.php"; ?>
 </body>
