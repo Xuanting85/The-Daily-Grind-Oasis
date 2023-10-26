@@ -20,8 +20,7 @@
             <form class="mt-3" id="loginForm" action="processLogin.php" method="POST">
                 <div class="form-group">
                     <label for="email">Email:</label>
-                    <input class="form-control" type="email" id="email" name="email" placeholder="Enter Your Email" 
-                    maxlength="45" required>
+                    <input class="form-control" type="email" id="email" name="email" placeholder="Enter Your Email" maxlength="45" required>
                 </div>
                 <div class="form-group">
                     <label for="password">Password:</label>
@@ -34,6 +33,7 @@
             </form>
         </div>
     </main>
+
     <?php include "includes/footer.inc.php"; ?>
 </body>
 

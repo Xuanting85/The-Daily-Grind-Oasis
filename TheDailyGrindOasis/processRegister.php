@@ -1,16 +1,22 @@
 <head>
     <?php include "includes/head.inc.php"; ?>
+    <link rel="stylesheet" href="css/register.css">
+    <title>Confirmation</title>
 </head>
 
-<body class="register-login">
-    <?php include "includes/nav.inc.php"; ?>
+<body>
+    <?php include "includes/nav.inc.php" ?>
+
+    <header class="mt-4">
+        <img src="images/logo_coname.png" alt="The Daily Grind Oasis Logo">
+        <h2><b>Confirmation</b></h2>
+        <p>Confirm your particulars below</p>
+    </header>
 
     <main class="container">
         <?php
-        session_start();
-
         // Initialize variables
-        $lname = $email = $pwd = $pwd_confirm = $contact = $errorMsg = "";
+        $fname = $lname = $email = $contact = $pwd = $pwd_confirm = $errorMsg = "";
         $success = true;
 
         // First name
@@ -38,53 +44,82 @@
             }
         }
 
-        // Validate password
-        if (empty($_POST["pwd"])) {
-            $errorMsg .= "Password is required.<br>";
-            $success = false;
-        } elseif (!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,12}$/", $_POST["pwd"])) {
-            $errorMsg .= "Password must be 8 to 12 characters long <br> should contain at least one uppercase letter, one lowercase letter, and one number.<br>";
-            $success = false;
-        } else {
-            $pwd = $_POST["pwd"];
-        }
-
-        // Validate confirm password
-        if (empty($_POST["pwd_confirm"])) {
-            $errorMsg .= "Confirm password is required.<br>";
-            $success = false;
-        } else {
-            $pwd_confirm = $_POST["pwd_confirm"];
-            if ($pwd !== $pwd_confirm) {
-                $errorMsg .= "Passwords do not match.<br>";
-                $success = false;
-            } else {
-                $pwd_hashed = password_hash($pwd, PASSWORD_DEFAULT); // Assign hashed password to $pwd_hashed
-            }
-        }
-
         // Validate contact
         if (empty($_POST["contact"])) {
-            $errorMsg .= "<li>Contact number is required.</li>";
+            $errorMsg .= "Contact is required.<br>";
             $success = false;
         } else {
             $contact = $_POST["contact"];
         }
 
-        if ($success) {
-            // Save member data into the database
-            saveMemberToDB();
+        // Validate password
+        if (empty($_POST["password"])) {
+            $errorMsg .= "Password is required.<br>";
+            $success = false;
+        } else {
+            $pwd = $_POST["password"];
+        }
 
-            echo "<br>";
-            echo "<h1>Registration successful!</h1>";
-            echo "<h3>Thank you for signing up, " . $fname . " " . $lname . "</h3>";
-            // Registration successful, redirect to the login page
-            echo "<a class='btn btn-success' href='login.php' role='button'>Redirect to Login</a>";
+        // Validate confirm password
+        if (empty($_POST["password_cnfm"])) {
+            $errorMsg .= "Confirm password is required.<br>";
+            $success = false;
+        } else {
+            $pwd_confirm = $_POST["password_cnfm"];
+            if ($pwd != $pwd_confirm) {
+                $errorMsg .= "Passwords do not match.<br>";
+                $success = false;
+            } else {
+                // assign hashed password to $pwd_hashed
+                $pwd_hashed = password_hash($pwd, PASSWORD_DEFAULT);
+            }
+        }
+
+
+        // Save member data into database
+        saveMemberToDB();
+        if ($success) {
+            // Output confirmation details
+            echo '<div class="row justify-content-center">
+            <div>
+                <form class="mt-3" action="process_register.php" method="POST">
+                    <div class="form-group row">
+                        <label for="staticFname" class="col-sm-4 col-form-label"><b>First Name</b></label>
+                        <div class="col-sm-8">
+                            <input type="text" readonly class="form-control-plaintext" id="staticFname" value="' . $fname . '">
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="staticLname" class="col-sm-4 col-form-label"><b>Last Name</b></label>
+                        <div class="col-sm-8">
+                            <input type="text" readonly class="form-control-plaintext" id="staticLname" value="' . $lname . '">
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="staticEmail" class="col-sm-4 col-form-label"><b>Email</b></label>
+                        <div class="col-sm-8">
+                            <input type="text" readonly class="form-control-plaintext" id="staticEmail" value="' . $email . '">
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="staticContact" class="col-sm-4 col-form-label"><b>Contact Number</b></label>
+                        <div class="col-sm-8">
+                            <input type="text" readonly class="form-control-plaintext" id="staticContact" value="' . $contact . '">
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <a class="btn btn-secondary rounded-lg" style="margin:10px;" href="login.php">Submit</a>
+                        <a class="btn btn-secondary rounded-lg" style="margin:10px;" href="register.php">Back</a>
+                    </div>
+                </form>
+            </div>
+        </div>';
+
         } else {
             echo "<h1>Oops!</h1>";
             echo "<h3>The following input errors were detected:</h3>";
             echo "<p>" . $errorMsg . "</p>";
-            // Registration unsuccessful, redirect to the registration page
+            // Registration unsuccessful, redirect to register page
             echo "<a class='btn btn-danger' href='register.php' role='button'>Return to Sign Up</a>";
         }
 
@@ -98,11 +133,12 @@
         }
 
         /*
-        * Helper function to write the member data to the DB
-        */
+         * Helper function to write the member data to the DB
+         */
+
         function saveMemberToDB()
         {
-            global $fname, $lname, $email, $pwd_hashed, $contact, $errorMsg, $success;
+            global $fname, $lname, $email, $contact, $pwd_hashed, $errorMsg, $success;
             $mem_type = "member";
 
             // Create database connection.
@@ -115,10 +151,10 @@
                 $success = false;
             } else {
                 // Prepare the statement:
-                $stmt = $conn->prepare("INSERT INTO playpulse.playpulse_members (fname, lname, email, password, contact_num, mem_type) VALUES (?, ?, ?, ?, ?, ?)");
+                $stmt = $conn->prepare("INSERT INTO tdgo.oasis_members (fname, lname, email, contact_num, password, mem_type) VALUES (?, ?, ?, ?, ?, ?)");
 
                 // Bind & execute the query statement:
-                $stmt->bind_param("ssssss", $fname, $lname, $email, $pwd_hashed, $contact, $mem_type);
+                $stmt->bind_param("ssssss", $fname, $lname, $email, $contact, $pwd_hashed, $mem_type);
                 if (!$stmt->execute()) {
                     $errorMsg = "Execute failed: (" . $stmt->errno . ") " . $stmt->error;
                     $success = false;
@@ -129,4 +165,6 @@
         }
         ?>
     </main>
+
+    <?php include "includes/footer.inc.php"; ?>
 </body>
