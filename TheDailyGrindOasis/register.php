@@ -13,9 +13,9 @@
 
     <header class="mt-4">
         <img src="images/logo_coname.png" alt="The Daily Grind Oasis Logo">
-        <h2><b>Sign-Up</b></h2>
-        <p>Sign up for your free account below!</p>
-        <p>Already have an account? <a href="login.php">Go to Login Page</a></p>
+        <h2><b>Sign-up</b></h2>
+        <p>Signup for your free account below!</p>
+        <p>Already have an account? <a href="login.php">Go to Login page</a></p>
     </header>
 
     <main class="container">
@@ -47,7 +47,7 @@
                 </div>
                 <div class="form-group">
                     <label for="contact">Contact Number*:</label>
-                    <input class="form-control" type="tel" pattern="[0-9]{4}[0-9]{4}" id="contact" name="contact" placeholder="E.g. 90772534" required>
+                    <input class="form-control" type="tel" pattern="[0-9]{4}[0-9]{4}" id="contact" name="contact" placeholder="E.g. 61527151" required>
                 </div>
                 <div class="form-group">
                     <label for="password">Password*:</label>

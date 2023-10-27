@@ -1,0 +1,41 @@
+version: '3'
+
+services:
+  web:
+    image: php:7.4-apache
+    container_name: web
+    volumes:
+      - ./TheDailyGrindOasis:/var/www/html
+    ports:
+      - "80:80"
+    depends_on:
+      - mysql
+      - mongo
+    networks:
+      - my_network
+
+  mongo:
+    image: mongo:latest
+    container_name: mongo
+    ports:
+      - "27017:27017"
+    networks:
+      - my_network
+
+  composer:
+    image: composer:latest
+    container_name: composer
+    working_dir: /var/www/html
+    volumes:
+      - ./TheDailyGrindOasis:/var/www/html
+    command: install
+    depends_on:
+      - web
+    environment:
+      - COMPOSER_ALLOW_SUPERUSER=1
+    networks:
+      - my_network
+
+networks:
+  my_network:
+    driver: bridge

@@ -4,12 +4,12 @@
 <head>
     <?php include "includes/head.inc.php"; ?>
     <link rel="stylesheet" href="css/login.css">
-    <script src="login.js"></script>
+    <script defer src="js/login.js"></script>
     <title>The Daily Grind Oasis - Login</title>
 </head>
 
 <body>
-    <?php include "includes/nav.inc.php" ?>
+<?php include "includes/nav.inc.php"; ?>
 
     <header class="mt-4">
         <img src="images/logo_coname.png" alt="The Daily Grind Oasis Logo">
@@ -46,7 +46,7 @@
         </div>
     </main>
 
-    <?php include "includes/footer.inc.php"; ?>
+    <?php include "footer.inc.php"; ?>
 </body>
 
 </html>
