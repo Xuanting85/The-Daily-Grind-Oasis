@@ -15,6 +15,3 @@ RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local
 
 # Run Composer to install PHP dependencies
 RUN composer install
-
-# Start the Apache web server
-CMD ["apache2-foreground"]
