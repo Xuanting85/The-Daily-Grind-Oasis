@@ -114,13 +114,10 @@
                 </form>
             </div>
         </div>';
-
         } else {
-            echo "<h1>Oops!</h1>";
-            echo "<h3>The following input errors were detected:</h3>";
-            echo "<p>" . $errorMsg . "</p>";
+            echo "<p>Invalid input(s). Please check again.</p>";
             // Registration unsuccessful, redirect to register page
-            echo "<a class='btn btn-danger' href='register.php' role='button'>Return to Sign Up</a>";
+            echo "<a class='btn btn-danger' style='margin: 18px;' href='register.php' role='button'>Return to Sign Up</a>";
         }
 
         // Helper function to sanitize input
