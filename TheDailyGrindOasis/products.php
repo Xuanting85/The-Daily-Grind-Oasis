@@ -9,6 +9,8 @@
     <title>The Daily Grind Oasis - Products</title>
 </head>
 
+
+
 <body>
     <?php include "includes/nav.inc.php"?>
     <div class="container mt-5">
