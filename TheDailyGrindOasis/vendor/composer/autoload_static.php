@@ -9,19 +9,22 @@ class ComposerStaticInitffd400eb1ae098a819bb8f965cac0232
     public static $prefixLengthsPsr4 = array (
         'P' => 
         array (
-            'Phpmailer\\Phpmailer\\' => 20,
             'PHPMailer\\PHPMailer\\' => 20,
+        ),
+        'I' => 
+        array (
+            'Inf2003\\TheDailyGrindOasis\\' => 27,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'Phpmailer\\Phpmailer\\' => 
-        array (
-            0 => __DIR__ . '/../..' . '/src',
-        ),
         'PHPMailer\\PHPMailer\\' => 
         array (
             0 => __DIR__ . '/..' . '/phpmailer/phpmailer/src',
+        ),
+        'Inf2003\\TheDailyGrindOasis\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/src',
         ),
     );
 

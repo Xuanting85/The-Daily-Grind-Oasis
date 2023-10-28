@@ -1,19 +1,19 @@
 <?php return array(
     'root' => array(
-        'name' => 'inf2003/the_daily_grind_oasis',
-        'pretty_version' => 'dev-main',
-        'version' => 'dev-main',
-        'reference' => '9701458ecf03a1212937f7c4a1ad35e836411aef',
+        'name' => 'inf2003/the-daily-grind-oasis',
+        'pretty_version' => '1.0.0+no-version-set',
+        'version' => '1.0.0.0',
+        'reference' => NULL,
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
         'dev' => true,
     ),
     'versions' => array(
-        'inf2003/the_daily_grind_oasis' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => '9701458ecf03a1212937f7c4a1ad35e836411aef',
+        'inf2003/the-daily-grind-oasis' => array(
+            'pretty_version' => '1.0.0+no-version-set',
+            'version' => '1.0.0.0',
+            'reference' => NULL,
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

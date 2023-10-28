@@ -1,11 +1,17 @@
 {
-    "name": "inf2003/the_daily_grind_oasis",
+    "name": "inf2003/the-daily-grind-oasis",
     "require": {
         "phpmailer/phpmailer": "^6.8"
     },
     "autoload": {
         "psr-4": {
-            "Phpmailer\\Phpmailer\\": "src/"
+            "Inf2003\\TheDailyGrindOasis\\": "src/"
         }
-    }
+    },
+    "authors": [
+        {
+            "name": "Valerie",
+            "email": "aeginana@gmail.com"
+        }
+    ]
 }

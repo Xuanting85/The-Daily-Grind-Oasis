@@ -5,7 +5,7 @@ services:
     image: php:7.4-apache
     container_name: web
     volumes:
-      - ./TheDailyGrindOasis:/var/www/html
+      - ../TheDailyGrindOasis:/var/www/html
     ports:
       - "80:80"
     depends_on:
@@ -24,10 +24,10 @@ services:
   composer:
     image: composer:latest
     container_name: composer
-    working_dir: /var/www/html
     volumes:
-      - ./TheDailyGrindOasis:/var/www/html
+      - ../TheDailyGrindOasis:/var/www/html
     command: install
+    working_dir: /var/www/html
     depends_on:
       - web
     environment:
