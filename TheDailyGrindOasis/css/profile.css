@@ -1,0 +1,56 @@
+#editUserProfile,
+#editProfileName {
+  margin-top: 5rem;
+}
+
+.form-inline {
+  display: block;
+}
+
+@media (min-width: 700px) {
+  .form-inline {
+    display: flex;
+  }
+}
+
+.hr-med {
+  width: 90%;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hr-sm {
+  width: 70%;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#userProfile {
+  margin-top: 1rem;
+}
+
+.card-img-thumbnail {
+  height: 11rem;
+
+header {
+    text-align: center;
+}
+
+#description {
+    padding: 0 1em;
+}
+
+.form-group > label {
+    font-weight: bold;
+}
+
+.form-control {
+    border: none !important;
+    background-color: #F1F1F1 !important;
+    border-radius: 1rem !important;
+}
+}
