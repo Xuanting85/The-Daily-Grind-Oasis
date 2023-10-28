@@ -1,5 +1,11 @@
 {
+    "name": "inf2003/the_daily_grind_oasis",
     "require": {
         "phpmailer/phpmailer": "^6.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "Phpmailer\\Phpmailer\\": "src/"
+        }
     }
 }

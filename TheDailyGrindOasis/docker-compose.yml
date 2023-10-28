@@ -9,7 +9,6 @@ services:
     ports:
       - "80:80"
     depends_on:
-      - mysql
       - mongo
     networks:
       - my_network
