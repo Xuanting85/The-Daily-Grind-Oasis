@@ -108,7 +108,7 @@
             // Output confirmation details
             echo '<div class="row justify-content-center">
                 <div>
-                    <form class="mt-3" action="login.php" method="POST"> 
+                    <form class="mt-3" action="confirmRegister.php" method="POST"> 
                         <div class="form-group row">
                             <label for="staticFname" class="col-sm-4 col-form-label"><b>First Name</b></label>
                             <div class="col-sm-8">

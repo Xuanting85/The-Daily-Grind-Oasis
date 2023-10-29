@@ -46,7 +46,7 @@
         </div>
     </main>
 
-    <?php include "footer.inc.php"; ?>
+    <?php include "includes/footer.inc.php"; ?>
 </body>
 
 </html>

@@ -1,0 +1,34 @@
+header {
+    text-align: center;
+}
+
+header > img {
+    width: 25em;
+}
+
+form {
+    width: 30em;
+}
+
+input:focus {
+    outline: none;
+}
+
+#submitBtn {
+    margin: 3em;
+    text-align: center;
+}
+
+header > h2 {
+    margin-top: 3em;
+}
+
+header > p {
+    margin: 1em;
+    text-align: center;
+}
+
+.disclaimer {
+    color: red;
+    font-size: 0.8em;
+}
