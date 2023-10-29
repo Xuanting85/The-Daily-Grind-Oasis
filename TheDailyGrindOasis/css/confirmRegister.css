@@ -6,14 +6,6 @@ header > img {
     width: 25em;
 }
 
-form {
-    width: 30em;
-}
-
-input:focus {
-    outline: none;
-}
-
 header > h2 {
     margin-top: 3em;
     margin-bottom: 1em;
@@ -25,11 +17,7 @@ header > p {
 }
 
 #redirectBtn {
-    margin: 5em;
+    margin-top: 2em;
+    margin-bottom: 10em;
     text-align: center;
-}
-
-.disclaimer {
-    color: red;
-    font-size: 0.8em;
 }

@@ -5,11 +5,11 @@
     <?php include "includes/head.inc.php"; ?>
     <link rel="stylesheet" href="css/login.css">
     <script defer src="js/login.js"></script>
-    <title>The Daily Grind Oasis - Login</title>
+    <title>Login</title>
 </head>
 
 <body>
-<?php include "includes/nav.inc.php"; ?>
+    <?php include "includes/nav.inc.php" ?>
 
     <header class="mt-4">
         <img src="images/logo_coname.png" alt="The Daily Grind Oasis Logo">

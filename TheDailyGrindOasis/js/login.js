@@ -1,21 +1,21 @@
-$(document).ready(function () {
+$(document).ready(function(){
 
-    $("#loginForm").submit(function () {
+    $("#loginForm").submit(function(){
 
         let errorMsg = "";
         let success = true;
 
-        if (!validateEmail($("#email").val())) {
+        if(!validateEmail($("#email").val())){
             errorMsg += "Invalid email\n";
             success = false;
         }
 
-        if (!$("#password").val()) {
+        if(!$("#password").val()){
             errorMsg += "Password is required\n";
             success = false;
         }
 
-        if (!success) {
+        if(!success){
             alert(errorMsg);
             return false
         }
@@ -25,7 +25,7 @@ $(document).ready(function () {
 
     function validateEmail(email) {
         let emailReg = /^([a-zA-Z0-9_.+-])+\@(([a-zA-Z0-9-])+\.)+([a-zA-Z0-9]{2,4})+$/;
-        return emailReg.test(email);
+        return emailReg.test( email );
     }
 
 })

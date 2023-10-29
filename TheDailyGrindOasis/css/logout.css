@@ -1,0 +1,17 @@
+header {
+    text-align: center;
+}
+
+header > img {
+    width: 25em;
+}
+
+header > h2 {
+    margin: 2em;
+}
+
+#redirectBtn {
+    margin-top: 2em;
+    margin-bottom: 12.5em;
+    text-align: center;
+}

@@ -3,30 +3,29 @@
 </head>
 
 <body>
-    <?php include "includes/nav.inc.php"; ?>
+    <?php include "includes/nav.inc.php" ?>
 
     <main class="container">
         <?php
-
         // Initialize variables
         $id = $email = $pwd = $errorMsg = "";
         $success = true;
 
         // Validate email
         if (empty($_POST["email"])) {
-            $errorMsg .= "<li>Email is required.<\li>";
+            $errorMsg .= "<li>Email is required.</li>";
             $success = false;
         } else {
             $email = sanitize_input($_POST["email"]);
             if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                $errorMsg .= "<li>Invalid email format.<\li>";
+                $errorMsg .= "<li>Invalid email format.</li>";
                 $success = false;
             }
         }
 
         // Validate password
         if (empty($_POST["password"])) {
-            $errorMsg .= "<li>Password is required.<\li>";
+            $errorMsg .= "<li>Password is required.</li>";
             $success = false;
         } else {
             $pwd = $_POST["password"];
@@ -99,13 +98,11 @@
 
                     // Check if the password matches:
                     if (!password_verify($_POST["password"], $pwd_hashed)) {
-                        // Don't be too specific with the error message - hackers don't
-                        // need to know which one they got right or wrong. :)
-                        $errorMsg = "<li>Email or password is incorrect</li>";
+                        $errorMsg = "Invalid email or password. Please try again.";
                         $success = false;
                     }
                 } else {
-                    $errorMsg = "<li>Email or password is incorrect</li>";
+                    $errorMsg = "Invalid email or password. Please try again.";
                     $success = false;
                 }
                 $stmt->close();

@@ -1,6 +1,4 @@
 $(document).ready(function () {
-
-
     $("#password_cnfm").keyup(matchPwd);
     $("#password").keyup(matchPwd);
 
@@ -8,11 +6,6 @@ $(document).ready(function () {
 
         let errorMsg = "";
         let success = true;
-
-        // if(!$("lname").val()){
-        //     errorMsg += "Last Name is required\n";
-        //     success = false;
-        // }
 
         if ($("#contact").val().length !== 8) {
             errorMsg += "Invalid contact number\n";
