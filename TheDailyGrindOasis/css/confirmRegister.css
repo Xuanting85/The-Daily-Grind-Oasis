@@ -14,17 +14,18 @@ input:focus {
     outline: none;
 }
 
-#submitBtn {
-    margin: 3em;
-    text-align: center;
-}
-
 header > h2 {
     margin-top: 3em;
+    margin-bottom: 1em;
 }
 
 header > p {
-    margin: 1em;
+    margin: 2em;
+    text-align: center;
+}
+
+#redirectBtn {
+    margin: 5em;
     text-align: center;
 }
 
