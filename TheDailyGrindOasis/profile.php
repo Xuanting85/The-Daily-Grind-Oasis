@@ -134,15 +134,6 @@
                 </header>
               
                 <form action="update_profile.php" enctype="multipart/form-data" method="POST">
-                    <div class="form-group hiddenInput" id="updatePicDiv">
-                        <label id="uploadPic" for="update_pic">Change</label>
-                        <button type="button" class="btn btn-secondary btn-sm rounded-pill" id="removePicBtn">Remove</button>
-                        <input class="form-control" type="text" id="isRemove" name="isRemove" hidden>
-                        <input class="form-control-file" type="file" accept="image/png, image/jpeg" id="update_pic" name="update_pic" hidden>
-                    </div>
-                    <div class="form-group hiddenInput">
-                        <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext\" name=\"originalPic\" id=\"originalPic\" value=\"" . $img_src . "\">" ?>
-                    </div>
                     <div class="text-right">
                         <button type="button" class="btn btn-clear rounded-pill" id="editBtn"><i class="material-icons">edit</i></button>
                     </div>
