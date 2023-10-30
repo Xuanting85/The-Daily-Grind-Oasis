@@ -16,8 +16,12 @@
 
     // Create database connection.
     $config = parse_ini_file('../../private/db-config.ini');
-    $conn = new mysqli($config['servername'], $config['username'],
-            $config['password'], $config['dbname']);
+    $conn = new mysqli(
+        $config['servername'],
+        $config['username'],
+        $config['password'],
+        $config['dbname']
+    );
 
     // Check connection
     if ($conn->connect_error) {
@@ -65,7 +69,6 @@
     $conn->close();
     ?>
 
-    // to delete account
     <div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="confirmationModal" aria-hidden="true">
         <div class="modal-dialog" role="alert">
             <div class="modal-content">
@@ -74,7 +77,7 @@
                 </div>
                 <div class="modal-body">
                     Deletion of your account will erase all records in relation to
-                    your account. This includes personal information, purchase history etc.<br><br><b>WARNING: This action is non-reversible</b><br><br>If you 
+                    your account. This includes personal information, purchase history etc.<br><br><b>WARNING: This action is non-reversible</b><br><br>If you
                     would still like to proceed, press <b><i>Confirm</i></b>
                 </div>
                 <div class="modal-footer">
@@ -129,20 +132,13 @@
                 <header>
                     <h2>Profile</h2>
                 </header>
-                <?php
-                if ($img_src !== "") {
-                    echo "<figure><img src=\"" . $img_src . "\" class=\"img-thumbnail\" id=\"profile_pic\" alt=\"...\"></figure>";
-                } else {
-                    echo "<figure><img src=\"images/blank_profile.png\" class=\"img-thumbnail\" id=\"profile_pic\" alt=\"...\"></figure>";
-                }
-                ?>
-                <form action="update_profile.php" enctype="multipart/form-data" method="POST">        
+              
+                <form action="update_profile.php" enctype="multipart/form-data" method="POST">
                     <div class="form-group hiddenInput" id="updatePicDiv">
                         <label id="uploadPic" for="update_pic">Change</label>
                         <button type="button" class="btn btn-secondary btn-sm rounded-pill" id="removePicBtn">Remove</button>
                         <input class="form-control" type="text" id="isRemove" name="isRemove" hidden>
-                        <input class="form-control-file" type="file" accept="image/png, image/jpeg" id="update_pic"
-                               name="update_pic" hidden>
+                        <input class="form-control-file" type="file" accept="image/png, image/jpeg" id="update_pic" name="update_pic" hidden>
                     </div>
                     <div class="form-group hiddenInput">
                         <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext\" name=\"originalPic\" id=\"originalPic\" value=\"" . $img_src . "\">" ?>
@@ -151,15 +147,15 @@
                         <button type="button" class="btn btn-clear rounded-pill" id="editBtn"><i class="material-icons">edit</i></button>
                     </div>
                     <div class="form-group editInput" id="usernameInputDiv">
-                        <label for="username" class= "col-form-label"><b>Name</b></label>
+                        <label for="username" class="col-form-label"><b>Name</b></label>
                         <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext editableInput\" name=\"username\" id=\"username\" value=\"" . $fname . " " . $lname . "\">" ?>
-                    </div>        
+                    </div>
                     <div class="form-group editInput hiddenInput" id="firstNameInputDiv">
-                        <label for="fname" class= "col-form-label"><b>First Name</b></label>
+                        <label for="fname" class="col-form-label"><b>First Name</b></label>
                         <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext editableInput\" name=\"fname\" id=\"fname\" value=\"" . $fname . "\">" ?>
-                    </div>        
+                    </div>
                     <div class="form-group editInput hiddenInput" id="lastNameInputDiv">
-                        <label for="lname" class= "col-form-label"><b>Last Name</b></label>
+                        <label for="lname" class="col-form-label"><b>Last Name</b></label>
                         <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext editableInput\" name=\"lname\" id=\"lname\" value=\"" . $lname . "\" required>" ?>
                     </div>
                     <div class="form-group editInput" id="emailInputDiv">
@@ -203,19 +199,23 @@
                         <?php
                         // Create database connection.
                         $config = parse_ini_file('../../private/db-config.ini');
-                        $conn = new mysqli($config['servername'], $config['username'],
-                                $config['password'], $config['dbname']);
+                        $conn = new mysqli(
+                            $config['servername'],
+                            $config['username'],
+                            $config['password'],
+                            $config['dbname']
+                        );
 
                         // Check connection
                         if ($conn->connect_error) {
                             echo "Connection failed";
                         } else {
                             // Prepare the statement:
-                            $stmt = $conn->prepare("SELECT p.*,o.* FROM playpulse.products p "
-                                    . "INNER JOIN playpulse.orders o ON o.product_id = p.product_id "
-                                    . "INNER JOIN playpulse.playpulse_members m ON m.member_id = o.member_id "
-                                    . "WHERE m.member_id = ? "
-                                    . "order by o.order_id desc limit 4;");
+                            $stmt = $conn->prepare("SELECT p.*,o.* FROM tdgo.products p "
+                                . "INNER JOIN tdgo.orders o ON o.product_id = p.product_id "
+                                . "INNER JOIN tdgo.oasis_members m ON m.member_id = o.member_id "
+                                . "WHERE m.member_id = ? "
+                                . "order by o.order_id desc limit 4;");
                             $stmt->bind_param("s", $_SESSION["user_id"]);
                             $stmt->execute();
                             $result = $stmt->get_result();
@@ -236,9 +236,9 @@
                                 }
                             } else {
                                 echo "<p>you have not made any purchase yet =)</p>";
-	              echo"<br>";
+                                echo "<br>";
                                 echo "<p>click here to view products</p>";
-	              echo"<br>";
+                                echo "<br>";
                                 echo "<button href=\"products.php\" type=\"button\" class=\"addBtn btn btn-secondary mt-auto\">view products</button>";
                             }
                             $stmt->close();
@@ -256,21 +256,25 @@
                     <div class="container-fluid d-flex justify-content-center">
                         <div class="card mb-3 " style="min-height: 200px;">
                             <?php
-// Create database connection.
+                            // Create database connection.
                             $config = parse_ini_file('../../private/db-config.ini');
-                            $conn = new mysqli($config['servername'], $config['username'],
-                                    $config['password'], $config['dbname']);
+                            $conn = new mysqli(
+                                $config['servername'],
+                                $config['username'],
+                                $config['password'],
+                                $config['dbname']
+                            );
 
-// Check connection
+                            // Check connection
                             if ($conn->connect_error) {
                                 echo "Connection failed";
                             } else {
                                 // Prepare the statement:
                                 $stmt = $conn->prepare("SELECT p.name, r.rating, r.review "
-                                        . "FROM playpulse.products p "
-                                        . "INNER JOIN playpulse.reviews r ON r.product_id = p.product_id "
-                                        . "INNER JOIN playpulse.playpulse_members m ON m.member_id = r.member_id "
-                                        . "WHERE m.member_id = ?;");
+                                    . "FROM tdgo.products p "
+                                    . "INNER JOIN tdgo.reviews r ON r.product_id = p.product_id "
+                                    . "INNER JOIN tdgo.oasis_members m ON m.member_id = r.member_id "
+                                    . "WHERE m.member_id = ?;");
 
                                 $stmt->bind_param("s", $_SESSION["user_id"]);
                                 $stmt->execute();
@@ -291,7 +295,7 @@
                                         echo "</div>";
                                     }
                                 } else {
-		echo "<br>";
+                                    echo "<br>";
                                     echo "<p>you have not made any reviews yet =)</p>";
                                 }
                                 $stmt->close();
@@ -310,4 +314,5 @@
 
     <?php include "includes/footer.inc.php"; ?>
 </body>
+
 </html>
