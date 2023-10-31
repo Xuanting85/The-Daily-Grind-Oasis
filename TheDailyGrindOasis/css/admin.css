@@ -15,7 +15,13 @@ header {
 .form-group label {
     display: flex;
     justify-content: flex-start;
-    align-items: center;
+    font-weight: bold;
+}
+
+.form-group .form-check {    
+    .form-check-label {
+        font-weight: normal;
+    }
 }
 
 .table thead {
@@ -28,4 +34,80 @@ header {
 
 #deleteBtn {
     margin: 10px;
+}
+
+/* acidity rating */
+.acidity_rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+}
+
+.acidity_rating > input{ 
+    display:none;
+}
+
+.acidity_rating > label {
+    position: relative;
+    width: 1.1em;
+    font-size: 2em;
+    color: #FFD700;
+    cursor: pointer;
+}
+
+.acidity_rating > label::before{
+    content: "\2605";
+    position: absolute;
+    opacity: 0;
+}
+
+.acidity_rating > label:hover:before,
+.acidity_rating > label:hover ~ label:before {
+    opacity: 1 !important;
+}
+
+.acidity_rating > input:checked ~ label:before{
+    opacity:1;
+}
+
+.acidity_rating:hover > input:checked ~ label:before{ 
+    opacity: 0.4; 
+}
+
+/* strength rating */
+.strength_rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+}
+
+.strength_rating > input{ 
+    display:none;
+}
+
+.strength_rating > label {
+    position: relative;
+    width: 1.1em;
+    font-size: 2em;
+    color: #FFD700;
+    cursor: pointer;
+}
+
+.strength_rating > label::before{
+    content: "\2605";
+    position: absolute;
+    opacity: 0;
+}
+
+.strength_rating > label:hover:before,
+.strength_rating > label:hover ~ label:before {
+    opacity: 1 !important;
+}
+
+.strength_rating > input:checked ~ label:before{
+    opacity:1;
+}
+
+.strength_rating:hover > input:checked ~ label:before{ 
+    opacity: 0.4; 
 }
