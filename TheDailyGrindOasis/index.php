@@ -5,7 +5,7 @@
     <?php include "includes/head.inc.php"; ?>
     <link rel="stylesheet" href="css/main.css">
     <script src="main.js"></script>
-    <title>The Daily Grind Oasis - Home</title>
+    <title>Home</title>
 </head>
 
 <body>

@@ -4,7 +4,7 @@
 <head>
     <?php include "includes/head.inc.php"; ?>
     <link rel="stylesheet" href="css/profile.css">
-    <title>The Daily Grind Oasis - My Profile</title>
+    <title>My Profile</title>
 </head>
 
 <body>

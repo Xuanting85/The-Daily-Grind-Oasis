@@ -1,7 +1,7 @@
 <head>
     <?php include "includes/head.inc.php"; ?>
     <link rel="stylesheet" href="css/products.css">
-    <title>The Daily Grind Oasis - Products</title>
+    <title>Product Detail</title>
 </head>
 
 <body>
