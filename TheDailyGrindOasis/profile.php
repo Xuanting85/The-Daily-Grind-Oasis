@@ -37,7 +37,6 @@
         if ($result->num_rows > 0) {
             // Note that email field is unique, so should only have one row in the result set.
             $row = $result->fetch_assoc();
-            //$img_src = $row["profile_pic"];
             $fname = $row["fname"];
             $lname = $row["lname"];
             $email = $row["email"];
@@ -131,8 +130,7 @@
             <div class="col-sm-2 bg-dark text-white text-center py-5">
                 <header>
                     <h2>Profile</h2>
-                </header>
-              
+                </header>              
                 <form action="update_profile.php" enctype="multipart/form-data" method="POST">
                     <div class="text-right">
                         <button type="button" class="btn btn-clear rounded-pill" id="editBtn"><i class="material-icons">edit</i></button>
