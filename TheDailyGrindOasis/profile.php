@@ -127,9 +127,9 @@
 
     <main class="container-fluid">
         <div class="row align-items-start">
-            <div class="col-sm-2 bg-dark text-white text-center py-5">
+            <div class="col-sm-2 profile-bg-color text-white text-center py-5">
                 <header>
-                    <h2>Profile</h2>
+                    <h2>My Profile</h2>
                 </header>              
                 <form action="update_profile.php" enctype="multipart/form-data" method="POST">
                     <div class="text-right">
