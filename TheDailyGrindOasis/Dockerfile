@@ -15,3 +15,6 @@ RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local
 
 # Run Composer to install PHP dependencies
 RUN composer install
+
+# Enable the MongoDB extension
+RUN pecl install mongodb && echo "extension=mongodb.so" > /usr/local/etc/php/conf.d/mongodb.ini
