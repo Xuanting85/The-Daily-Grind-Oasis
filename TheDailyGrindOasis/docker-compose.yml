@@ -21,6 +21,14 @@ services:
     networks:
       - my_network
 
+  mongosh:
+    image: mongo:latest
+    container_name: mongosh
+    depends_on:
+      - mongo
+    networks:
+      - my_network
+
   composer:
     image: composer:latest
     container_name: composer
