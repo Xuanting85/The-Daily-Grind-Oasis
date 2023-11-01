@@ -7,7 +7,7 @@ services:
     volumes:
       - ../TheDailyGrindOasis:/var/www/html
     ports:
-      - "80:80"
+      - "35.219.249.118:80:80"
     depends_on:
       - mongo
     networks:
