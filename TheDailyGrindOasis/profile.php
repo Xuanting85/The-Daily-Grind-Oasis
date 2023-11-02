@@ -128,7 +128,7 @@
     <!-- USER PROFILE INTERFACE -->
     <main class="container-fluid">
         <div class="row align-items-start">
-            <div class="col-sm-4 profile-bg-color text-black text-center py-5">
+            <div class="col-sm-3 profile-bg-color text-black text-center py-5">
                 <header>
                     <img src="images/user_avatar.png" alt="User Avatar" class="user-avatar">
                     <h1 class="profile-heading">My Profile</h1>
@@ -162,7 +162,7 @@
 
                     </div>
                     <div class="justify-content-center text-center">
-                        <button class="btn btn-sm btn-light rounded-pill" id="editAddressBtn" type="button" data-toggle="modal" data-target="#editAddressModal">Add/Edit Address</button>
+                        <button class="btn btn-medium btn-light rounded-pill" id="editAddressBtn" type="button" data-toggle="modal" data-target="#editAddressModal">Add/Edit Address</button>
                     </div>
                     <!--<div class="form-group addressActualInput">
                         <input class="form-control" type="text" id="country" name="country">
@@ -182,7 +182,7 @@
             </div>
             
             <!--user purchase hist-->
-            <div class="col-sm-8 text-center mt-5">
+            <div class="col-sm-9 text-center mt-5">
                 <section id="purchase-history">
                     <header>
                         <h2>Purchase History</h2>
@@ -305,6 +305,7 @@
     </main>
 
     <?php include "includes/footer.inc.php"; ?>
+    
 </body>
 
 </html>
