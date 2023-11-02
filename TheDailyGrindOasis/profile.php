@@ -51,12 +51,10 @@
         if ($result->num_rows > 0) {
             $row = $result->fetch_assoc();
             $address .= strtoupper($row["country"]) . ", ";
-            //$address .= strtoupper($row["state"]) . ", ";
-            //$address .= strtoupper($row["city"]) . ", ";
             $address .= strtoupper($row["block_num"]) . ", ";
             $address .= strtoupper($row["street_name"]) . ", ";
             $address .= strtoupper($row["building_name"]) . ", ";
-            $address .= strtoupper($row["unit_no"]) . ", ";
+            $address .= strtoupper($row["unit_num"]) . ", ";
             $address .= strtoupper($row["postal_code"]);
         } else {
             $address = "--";
@@ -100,20 +98,20 @@
                             <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"country\" placeholder=\"Enter your country\" value=\"" . $row["country"] . "\">" ?>
                         </div>
                         <div class="form-group">
-                            <label for="street">Street Name</label>
-                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"street\" placeholder=\"Enter your street name\" value=\"" . $row["street_name"] . "\">" ?>
+                            <label for="street_name">Street Name</label>
+                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"street_name\" placeholder=\"Enter your street name\" value=\"" . $row["street_name"] . "\">" ?>
                         </div>
                         <div class="form-group">
-                            <label for="building">Building Name/Number</label>
-                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"building\" placeholder=\"Enter your building name/number\" value=\"" . $row["building_name"] . "\">" ?>
+                            <label for="building_name">Building Name/Number</label>
+                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"building_name\" placeholder=\"Enter your building name/number\" value=\"" . $row["building_name"] . "\">" ?>
                         </div>
                         <div class="form-group">
-                            <label for="unit">House/Unit No.</label>
-                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"unit\" placeholder=\"Enter your house/unit number\" value=\"" . $row["unit_no"] . "\">" ?>
+                            <label for="unit_num">Unit No.</label>
+                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"unit_num\" placeholder=\"Enter your house/unit number\" value=\"" . $row["unit_num"] . "\">" ?>
                         </div>
                         <div class="form-group">
-                            <label for="zipcode">Postal/Zip Code</label>
-                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"zipcode\" placeholder=\"Enter your Postal/Zip Code\" value=\"" . $row["postal_code"] . "\">" ?>
+                            <label for="postal_code">Postal Code</label>
+                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"postal_code\" placeholder=\"Enter your Postal Code\" value=\"" . $row["postal_code"] . "\">" ?>
                         </div>
                     </form>
                 </div>
@@ -127,14 +125,13 @@
 
     <main class="container-fluid">
         <div class="row align-items-start">
-            <div class="col-sm-2 profile-bg-color text-white text-center py-5">
+            <div class="col-sm-4 profile-bg-color text-black text-center py-5">
                 <header>
                     <h2>My Profile</h2>
-                </header>              
-                <form action="update_profile.php" enctype="multipart/form-data" method="POST">
-                    <div class="text-right">
-                        <button type="button" class="btn btn-clear rounded-pill" id="editBtn"><i class="material-icons">edit</i></button>
-                    </div>
+                </header>
+                
+                <!-- user profile details -->
+                
                     <div class="form-group editInput" id="usernameInputDiv">
                         <label for="username" class="col-form-label"><b>Name</b></label>
                         <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext editableInput\" name=\"username\" id=\"username\" value=\"" . $fname . " " . $lname . "\">" ?>
@@ -163,13 +160,13 @@
                     <div class="justify-content-center text-center">
                         <button class="btn btn-sm btn-light rounded-pill" id="editAddressBtn" type="button" data-toggle="modal" data-target="#editAddressModal">Add/Edit Address</button>
                     </div>
-                    <div class="form-group addressActualInput">
+                    <!--<div class="form-group addressActualInput">
                         <input class="form-control" type="text" id="country" name="country">
                         <input class="form-control" type="text" id="street" name="street">
                         <input class="form-control" type="text" id="building" name="building">
                         <input class="form-control" type="text" id="unit" name="unit">
                         <input class="form-control" type="text" id="zipcode" name="zipcode">
-                    </div>
+                    </div>-->
                     <div class="d-flex justify-content-center pt-3 mt-3" id="changeBtnDiv">
                         <button class="btn btn-light btn-sm rounded-pill mr-1" type="submit">Apply Changes</button>
                         <button class="btn btn-danger btn-sm rounded-pill ml-1" id="cancelBtn" type="button">Cancel</button>
@@ -177,9 +174,10 @@
                     <div class="justify-content-center pt-3">
                         <button class="btn btn-danger btn-sm rounded-pill ml-1 w-100" id="deleteUserBtn" type="button" data-toggle="modal" data-target="#confirmationModal">Delete Account</button>
                     </div>
-                </form>
             </div>
-            <div class="col-sm-10 text-center mt-5">
+            
+            <!--user purchase hist-->
+            <div class="col-sm-8 text-center mt-5">
                 <section id="purchase-history">
                     <header>
                         <h2>Purchase History</h2>

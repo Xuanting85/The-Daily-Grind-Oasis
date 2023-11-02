@@ -1,6 +1,20 @@
+/* for 'profile ' segment */
+
 .profile-bg-color {
-    background-color: #AB7451;
+    background-color: goldenrod;
+    color: #000;
 }
+
+.profile-bg-color .form-control-plaintext {
+    color: #000;
+}
+
+.profile-bg-color h2,
+.profile-bg-color label {
+    font-size: 24px; 
+    color: #000
+}
+
 .card {
   width: 90%;
   border-left: 20px;
@@ -31,6 +45,7 @@ figure {
   margin-left: 40px;
   margin-right: 40px;
 }
+
 .img-thumbnail {
   vertical-align: middle ;
   width: 10%;
