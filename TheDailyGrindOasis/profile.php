@@ -66,6 +66,7 @@
     $conn->close();
     ?>
 
+    <!-- ACCOUNT DELETION -->
     <div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="confirmationModal" aria-hidden="true">
         <div class="modal-dialog" role="alert">
             <div class="modal-content">
@@ -84,7 +85,8 @@
             </div>
         </div>
     </div>
-
+    
+    <!-- ADD / EDIT ADDRESS ACTION -->
     <div class="modal fade" id="editAddressModal" tabindex="-1" role="dialog" aria-labelledby="editAddressModal" aria-hidden="true">
         <div class="modal-dialog" role="alert">
             <div class="modal-content">
@@ -123,13 +125,15 @@
         </div>
     </div>
 
+    <!-- USER PROFILE INTERFACE -->
     <main class="container-fluid">
         <div class="row align-items-start">
             <div class="col-sm-4 profile-bg-color text-black text-center py-5">
                 <header>
-                    <h2>My Profile</h2>
+                    <img src="images/user_avatar.png" alt="User Avatar" class="user-avatar">
+                    <h1 class="profile-heading">My Profile</h1>
                 </header>
-                
+                    
                 <!-- user profile details -->
                 
                     <div class="form-group editInput" id="usernameInputDiv">
@@ -166,13 +170,14 @@
                         <input class="form-control" type="text" id="building" name="building">
                         <input class="form-control" type="text" id="unit" name="unit">
                         <input class="form-control" type="text" id="zipcode" name="zipcode">
-                    </div>-->
+                    </div>
                     <div class="d-flex justify-content-center pt-3 mt-3" id="changeBtnDiv">
                         <button class="btn btn-light btn-sm rounded-pill mr-1" type="submit">Apply Changes</button>
                         <button class="btn btn-danger btn-sm rounded-pill ml-1" id="cancelBtn" type="button">Cancel</button>
-                    </div>
+                    </div>-->
+                    
                     <div class="justify-content-center pt-3">
-                        <button class="btn btn-danger btn-sm rounded-pill ml-1 w-100" id="deleteUserBtn" type="button" data-toggle="modal" data-target="#confirmationModal">Delete Account</button>
+                        <button class="btn btn-danger btn-lg rounded-pill ml-1 w-100" id="deleteUserBtn" type="button" data-toggle="modal" data-target="#confirmationModal">Delete Account</button>
                     </div>
             </div>
             

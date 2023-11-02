@@ -5,13 +5,22 @@
     color: #000;
 }
 
+.profile-heading {
+    text-decoration: underline;
+    font-size: 30px;
+}
+
+.user-avatar {
+    width: 20px;
+    height: 20px;
+}
+
 .profile-bg-color .form-control-plaintext {
     color: #000;
 }
 
-.profile-bg-color h2,
 .profile-bg-color label {
-    font-size: 24px; 
+    font-size: 20px; 
     color: #000
 }
 
