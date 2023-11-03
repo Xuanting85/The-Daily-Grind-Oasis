@@ -61,11 +61,11 @@
         if ($conn->connect_error) {
             echo "Connection failed";
         } else {
-            /*Prepare the block_numment:
-            $stmt = $conn->prepare("UPDATE tdgo.playpulse_members SET fname=?, lname=?, email=?, contact_no=?, profile_pic=? WHERE member_id=?;");
+            /*Prepare the statement:
+            $stmt = $conn->prepare("UPDATE tdgo.oasis_members SET fname=?, lname=?, email=?, contact_no=?, profile_pic=? WHERE member_id=?;");
 
-            // Bind & execute the query block_numment:
-            $stmt->bind_param("ssssss", $fname, $lname, $email, $contact, $upload_path, $_SESSION['user_id']);
+            // Bind & execute the query statement:
+            $stmt->bind_param("ssssss", $fname, $lname, $e  mail, $contact, $upload_path, $_SESSION['user_id']);
             $stmt->execute();*/
             if($country != ""){
                 $stmt = $conn->prepare("INSERT INTO tdgo.address(country, block_num, street_name, building_name, unit_num, postal_code, member_id) "
