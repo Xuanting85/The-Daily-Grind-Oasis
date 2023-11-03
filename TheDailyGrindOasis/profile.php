@@ -87,6 +87,7 @@
     </div>
     
     <!-- ADD / EDIT ADDRESS ACTION -->
+    
     <div class="modal fade" id="editAddressModal" tabindex="-1" role="dialog" aria-labelledby="editAddressModal" aria-hidden="true">
         <div class="modal-dialog" role="alert">
             <div class="modal-content">
@@ -99,17 +100,21 @@
                             <label for="country">Country</label>
                             <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"country\" placeholder=\"Enter your country\" value=\"" . $row["country"] . "\">" ?>
                         </div>
-                        <div class="form-group">
-                            <label for="street_name">Street Name</label>
-                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"street_name\" placeholder=\"Enter your street name\" value=\"" . $row["street_name"] . "\">" ?>
+                         <div class="form-group">
+                            <label for="building_name">Block Number</label>
+                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"block_num\" placeholder=\"Enter your block number. (Eg. BLK 111)\" value=\"" . $row["block_num"] . "\">" ?>
                         </div>
                         <div class="form-group">
-                            <label for="building_name">Building Name/Number</label>
-                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"building_name\" placeholder=\"Enter your building name/number\" value=\"" . $row["building_name"] . "\">" ?>
+                            <label for="street_name">Street Name</label>
+                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"street_name\" placeholder=\"Enter your street name. (Eg. Ang Mo Kio Ave 1) \" value=\"" . $row["street_name"] . "\">" ?>
+                        </div>
+                        <div class="form-group">
+                            <label for="building_name">Building Name</label>
+                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"building_name\" placeholder=\"Enter your building name. (Eg. The Costa Korna) \" value=\"" . $row["building_name"] . "\">" ?>
                         </div>
                         <div class="form-group">
                             <label for="unit_num">Unit No.</label>
-                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"unit_num\" placeholder=\"Enter your house/unit number\" value=\"" . $row["unit_num"] . "\">" ?>
+                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"unit_num\" placeholder=\"Enter your unit number. (Eg. #01-111)\" value=\"" . $row["unit_num"] . "\">" ?>
                         </div>
                         <div class="form-group">
                             <label for="postal_code">Postal Code</label>
@@ -164,17 +169,6 @@
                     <div class="justify-content-center text-center">
                         <button class="btn btn-medium btn-light rounded-pill" id="editAddressBtn" type="button" data-toggle="modal" data-target="#editAddressModal">Add/Edit Address</button>
                     </div>
-                    <!--<div class="form-group addressActualInput">
-                        <input class="form-control" type="text" id="country" name="country">
-                        <input class="form-control" type="text" id="street" name="street">
-                        <input class="form-control" type="text" id="building" name="building">
-                        <input class="form-control" type="text" id="unit" name="unit">
-                        <input class="form-control" type="text" id="zipcode" name="zipcode">
-                    </div>
-                    <div class="d-flex justify-content-center pt-3 mt-3" id="changeBtnDiv">
-                        <button class="btn btn-light btn-sm rounded-pill mr-1" type="submit">Apply Changes</button>
-                        <button class="btn btn-danger btn-sm rounded-pill ml-1" id="cancelBtn" type="button">Cancel</button>
-                    </div>-->
                     
                     <div class="justify-content-center pt-3">
                         <button class="btn btn-danger btn-lg rounded-pill ml-1 w-100" id="deleteUserBtn" type="button" data-toggle="modal" data-target="#confirmationModal">Delete Account</button>
