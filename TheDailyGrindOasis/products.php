@@ -1,5 +1,3 @@
-<?php include "includes/remoteDB_connection.inc.php"?>
-
 <!DOCTYPE html>
 <html lang="en">
 
