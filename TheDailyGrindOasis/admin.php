@@ -3,6 +3,7 @@
      <link rel="stylesheet" href="css/admin.css">
      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/habibmhamadi/multi-select-tag/dist/css/multi-select-tag.css">
      <script src="https://cdn.jsdelivr.net/gh/habibmhamadi/multi-select-tag/dist/js/multi-select-tag.js"></script>
+     <script defer src="js/crudProduct.js"></script>
      <title>Admin</title>
  </head>
 
@@ -160,11 +161,185 @@
                                  </div>
                              </form>
                              <script>
-                                 new MultiSelectTag('country')
+                                 new MultiSelectTag('country');
                              </script>
                          </div>
                      </div>
                  </div>
+
+                 <!-- ***************************************************************************** Product Update/Edit Modal ***************************************************************************** -->
+                 <div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                     <div class="modal-dialog" role="document">
+                         <div class="modal-content">
+                             <div class="modal-header text-center">
+                                 <h4 class="modal-title w-100 font-weight-bold">Edit Product</h4>
+                                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                     <span aria-hidden="true">&times;</span>
+                                 </button>
+                             </div>
+
+                             <form action="updateProduct.php" method="post" enctype="multipart/form-data">
+                                 <div class="modal-body mx-3">
+                                     <!-- Product ID, read-only -->
+                                     <div class="md-form">
+                                         <div class="form-group">
+                                             <label for="uid">ID:</label>
+                                             <input class="form-control" type="text" id="uid" name="uid" readonly>
+                                         </div>
+                                     </div>
+
+                                     <!-- Update Product Name -->
+                                     <div class="md-form">
+                                         <div class="form-group">
+                                             <label for="uname">Name:</label>
+                                             <input class="form-control" type="text" id="uname" name="uname" maxlength="45" required>
+                                         </div>
+                                     </div>
+
+                                     <!-- Update Product Image -->
+                                     <div class="md-form">
+                                         <div class="form-group">
+                                             <label for="uimg">Image:</label>
+                                             <input class="form-control-file" type="file" accept="image/png, image/jpeg" id="uimg" name="uimg">
+                                         </div>
+                                     </div>
+
+                                     <!-- Update Product Description -->
+                                     <div class="md-form">
+                                         <div class="form-group">
+                                             <label for="udescription">Description:</label>
+                                             <textarea class="form-control" id="udescription" name="udescription" required></textarea>
+                                         </div>
+                                     </div>
+
+                                     <!-- Update Product Price -->
+                                     <div class="md-form">
+                                         <div class="form-group">
+                                             <label for="uprice">Price (SGD):</label>
+                                             <input class="form-control" type="text" pattern="^\$?\d+(\.\d{1,2})?$" id="uprice" name="uprice" required>
+                                         </div>
+                                     </div>
+
+                                     <!-- Update Bean Species -->
+                                     <div class="md-form">
+                                         <div class="form-group">
+                                             <label for="ubean_species">Bean Species:</label>
+                                             <select class="form-control" id="ubean_species" name="ubean_species" required>
+                                                 <option value="Arabica">Arabica</option>
+                                                 <option value="Robusta">Robusta</option>
+                                                 <option value="Arabica and Robusta">Arabica and Robusta</option>
+                                             </select>
+                                         </div>
+                                     </div>
+
+                                     <!-- Update Country Origin -->
+                                     <div class="md-form">
+                                         <div class="form-group">
+                                             <label for="ucountry">Country:</label>
+                                             <select class="form-control" id="ucountry" name="ucountry[]" multiple required>
+                                                 <?php
+                                                    foreach ($countries as $code => $countryName) {
+                                                        echo "<option value='$code'>$countryName</option>";
+                                                    }
+                                                    ?>
+                                             </select>
+                                         </div>
+                                     </div>
+
+                                     <!-- Update Coffee Acidity -->
+                                     <div class="md-form">
+                                         <div class="form-group">
+                                             <label for="acidity_rating">Coffee Acidity:</label>
+                                             <div class="acidity_rating">
+                                                 <input type="radio" id="acidity1" name="acidity_rating" value="5"><label for="acidity1">☆</label>
+                                                 <input type="radio" id="acidity2" name="acidity_rating" value="4"><label for="acidity2">☆</label>
+                                                 <input type="radio" id="acidity3" name="acidity_rating" value="3"><label for="acidity3">☆</label>
+                                                 <input type="radio" id="acidity4" name="acidity_rating" value="2"><label for="acidity4">☆</label>
+                                                 <input type="radio" id="acidity5" name="acidity_rating" value="1"><label for="acidity5">☆</label>
+                                             </div>
+                                             <span class="acidity-label">1: Not acidic, 5: Very acidic</span>
+                                         </div>
+                                     </div>
+
+                                     <!-- Update Coffee Roast -->
+                                     <div class="md-form">
+                                         <div class="form-group">
+                                             <label for="uroast">Coffee Roast:</label>
+                                             <select class="form-control" id="uroast" name="uroast" required>
+                                                 <option value="Light">Light</option>
+                                                 <option value="Medium">Medium</option>
+                                                 <option value="Medium Dark">Medium Dark</option>
+                                                 <option value="Dark">Dark</option>
+                                                 <option value="Very Dark">Very Dark</option>
+                                             </select>
+                                         </div>
+                                     </div>
+
+                                     <!-- Update Coffee Strength -->
+                                     <div class="md-form">
+                                         <div class="form-group">
+                                             <label for="strength_rating">Coffee Strength:</label>
+                                             <div class="strength_rating">
+                                                 <input type="radio" id="strength1" name="strength_rating" value="5"><label for="strength1">☆</label>
+                                                 <input type="radio" id="strength2" name="strength_rating" value="4"><label for="strength2">☆</label>
+                                                 <input type="radio" id="strength3" name="strength_rating" value="3"><label for="strength3">☆</label>
+                                                 <input type="radio" id="strength4" name="strength_rating" value="2"><label for="strength4">☆</label>
+                                                 <input type="radio" id="strength5" name="strength_rating" value="1"><label for="strength5">☆</label>
+                                             </div>
+                                             <span class="strength-label">1: Less caffeine, 5: More caffeine</span>
+                                         </div>
+                                     </div>
+
+                                     <input type="hidden" id="ucid" name="ucid" value="">
+                                     <!-- Update Product Category -->
+                                     <div class="md-form">
+                                         <div class="form-group">
+                                             <label for="ucid">Coffee Category</label>
+                                             <select class="form-control" id="ucid" name="ucid" required>
+                                                 <option value="1">Coffee Bean</option>
+                                                 <option value="2">Coffee Powder</option>
+                                             </select>
+                                         </div>
+                                     </div>
+
+                                     <div id="submitBtn" class="row d-flex justify-content-center align-content-center">
+                                         <button type="submit" name="updateData" class="btn btn-primary rounded-lg">Save Changes</button>
+                                     </div>
+                                 </div>
+                             </form>
+                             <script>
+                                 new MultiSelectTag('ucountry');
+                             </script>
+                         </div>
+                     </div>
+                 </div>
+
+                 <!-- ***************************************************************************** Product Delete Modal ***************************************************************************** -->
+                 <div class="modal fade" id="modalDeleteForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                     <div class="modal-dialog" role="document">
+                         <div class="modal-content">
+                             <div class="modal-header text-center">
+                                 <h4 class="modal-title w-100 font-weight-bold">Delete Product</h4>
+                                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                     <span aria-hidden="true">&times;</span>
+                                 </button>
+                             </div>
+
+                             <form action="deleteProduct.php" method="post">
+                                 <input type="hidden" name="delId" id="delId">
+                                 <div class="modal-body mx-3">
+                                     Are you sure you want to delete this product: <strong><span id="delName"></span></strong>?
+                                 </div>
+                                 <div class="modal-footer">
+                                     <div id="submitBtn" class="row d-flex justify-content-center align-content-center">
+                                         <button type="submit" name="deleteData" class="btn btn-danger rounded-lg">Confirm</button>
+                                     </div>
+                                 </div>
+                             </form>
+                         </div>
+                     </div>
+                 </div>
+
                  <!-- ########################################################################## End of CRUD Product Modals ########################################################################## -->
 
                  <?php
