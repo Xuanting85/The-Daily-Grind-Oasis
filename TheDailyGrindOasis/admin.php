@@ -1,11 +1,16 @@
  <head>
      <?php include "includes/head.inc.php"; ?>
      <link rel="stylesheet" href="css/admin.css">
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/habibmhamadi/multi-select-tag/dist/css/multi-select-tag.css">
+     <script src="https://cdn.jsdelivr.net/gh/habibmhamadi/multi-select-tag/dist/js/multi-select-tag.js"></script>
      <title>Admin</title>
  </head>
 
  <body>
-     <?php include "includes/nav.inc.php" ?>
+     <?php include "includes/nav.inc.php"; ?>
+
+     <!-- Country Dropdown List for CRUD modals -->
+     <?php include "includes/countrySelect.inc.php"; ?>
 
      <main class="container-fluid">
          <div class="col-sm-12 text-center mt-5">
@@ -22,7 +27,7 @@
                  </div>
 
                  <!-- ########################################################################## Modals to CRUD products ########################################################################## -->
-                 <!-- Product Add Modal -->
+                 <!-- ***************************************************************************** Product Add Modal ***************************************************************************** -->
                  <div class="modal fade" id="modalCreateForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
                      <div class="modal-dialog" role="document">
                          <div class="modal-content">
@@ -79,11 +84,17 @@
                                          </div>
                                      </div>
 
-                                     <!-- Country -->
+                                     <!-- Country Origin -->
                                      <div class="md-form">
                                          <div class="form-group">
                                              <label for="country">Country:</label>
-                                             <input class="form-control" type="text" id="country" name="country" placeholder="Enter Country of Origin" required>
+                                             <select class="form-control" id="country" name="country[]" multiple required>
+                                                 <?php
+                                                    foreach ($countries as $code => $countryName) {
+                                                        echo "<option value='$code'>$countryName</option>";
+                                                    }
+                                                    ?>
+                                             </select>
                                          </div>
                                      </div>
 
@@ -92,11 +103,11 @@
                                          <div class="form-group">
                                              <label for="acidity">Coffee Acidity:</label>
                                              <div class="acidity_rating">
-                                                 <input type="radio" id="acidity1" name="acidity_rating" value="1"><label for="acidity1">☆</label>
-                                                 <input type="radio" id="acidity2" name="acidity_rating" value="2"><label for="acidity2">☆</label>
+                                                 <input type="radio" id="acidity1" name="acidity_rating" value="5"><label for="acidity1">☆</label>
+                                                 <input type="radio" id="acidity2" name="acidity_rating" value="4"><label for="acidity2">☆</label>
                                                  <input type="radio" id="acidity3" name="acidity_rating" value="3"><label for="acidity3">☆</label>
-                                                 <input type="radio" id="acidity4" name="acidity_rating" value="4"><label for="acidity4">☆</label>
-                                                 <input type="radio" id="acidity5" name="acidity_rating" value="5"><label for="acidity5">☆</label>
+                                                 <input type="radio" id="acidity4" name="acidity_rating" value="2"><label for="acidity4">☆</label>
+                                                 <input type="radio" id="acidity5" name="acidity_rating" value="1"><label for="acidity5">☆</label>
                                              </div>
                                              <span class="acidity-label">1: Not acidic, 5: Very acidic</span>
                                          </div>
@@ -121,11 +132,11 @@
                                          <div class="form-group">
                                              <label for="strength">Coffee Strength:</label>
                                              <div class="strength_rating">
-                                                 <input type="radio" id="strength1" name="strength_rating" value="1"><label for="strength1">☆</label>
-                                                 <input type="radio" id="strength2" name="strength_rating" value="2"><label for="strength2">☆</label>
+                                                 <input type="radio" id="strength1" name="strength_rating" value="5"><label for="strength1">☆</label>
+                                                 <input type="radio" id="strength2" name="strength_rating" value="4"><label for="strength2">☆</label>
                                                  <input type="radio" id="strength3" name="strength_rating" value="3"><label for="strength3">☆</label>
-                                                 <input type="radio" id="strength4" name="strength_rating" value="4"><label for="strength4">☆</label>
-                                                 <input type="radio" id="strength5" name="strength_rating" value="5"><label for="strength5">☆</label>
+                                                 <input type="radio" id="strength4" name="strength_rating" value="2"><label for="strength4">☆</label>
+                                                 <input type="radio" id="strength5" name="strength_rating" value="1"><label for="strength5">☆</label>
                                              </div>
                                              <span class="strength-label">1: Less caffeine, 5: More caffeine</span>
                                          </div>
@@ -148,144 +159,9 @@
                                      </div>
                                  </div>
                              </form>
-                         </div>
-                     </div>
-                 </div>
-
-                 <!-- Product Update Modal -->
-                 <div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-                     <div class="modal-dialog" role="document">
-                         <div class="modal-content">
-                             <div class="modal-header text-center">
-                                 <h4 class="modal-title w-100 font-weight-bold">Edit Product</h4>
-                                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                     <span aria-hidden="true">&times;</span>
-                                 </button>
-                             </div>
-
-                             <form action="updateProduct.php" method="post" enctype="multipart/form-data">
-                                 <div class="modal-body mx-3">
-                                    <!-- Product ID, read-only -->
-                                     <div class="md-form">
-                                         <div class="form-group">
-                                             <label for="upId">ID:</label>
-                                             <input class="form-control" type="text hidden" id="upId" name="upId" readonly>
-                                         </div>
-                                     </div>
-
-                                     <!-- Update Product Name -->
-                                     <div class="md-form">
-                                         <div class="form-group">
-                                             <label for="upName">Name:</label>
-                                             <input class="form-control" type="text" id="upName" name="upName" maxlength="45" required>
-                                         </div>
-                                     </div>
-                                     
-                                     <!-- Update Product Image -->
-                                     <div class="md-form">
-                                         <div class="form-group">
-                                             <label for="upImg">Image:</label>
-                                             <input class="form-control-file" type="file" accept="image/png, image/jpeg" id="upImg" name="upImg">
-                                         </div>
-                                     </div>
-
-                                     <!-- Product Description -->
-                                     <div class="md-form">
-                                         <div class="form-group">
-                                             <label for="upDesc">Description:</label>
-                                             <textarea class="form-control" type="text" id="upDesc" name="upDesc" required></textarea>
-                                         </div>
-                                     </div>
-
-                                     <!-- Product Price -->
-                                     <div class="md-form">
-                                         <div class="form-group">
-                                             <label for="upPrice">Price (SGD):</label>
-                                             <input class="form-control" type="text" pattern="^\$?\d+(\.\d{1,2})?$" id="upPrice" name="upPrice" required>
-                                         </div>
-                                     </div>
-
-                                     <!-- Bean Species -->
-                                     <div class="md-form">
-                                         <div class="form-group">
-                                             <label for="upBeanSpecies">Bean Species:</label>
-                                             <select class="form-control" id="upBeanSpecies" name="upBeanSpecies" required>
-                                                 <option value="Arabica">Arabica</option>
-                                                 <option value="Robusta">Robusta</option>
-                                                 <option value="Arabica and Roubusta">Arabica and Robusta</option>
-                                             </select>
-                                         </div>
-                                     </div>
-
-                                     <!-- Country Origin -->
-                                     <div class="md-form">
-                                         <div class="form-group">
-                                             <label for="upCountry">Country:</label>
-                                             <input class="form-control" type="text" id="upCountry" name="upCountry" required>
-                                         </div>
-                                     </div>
-
-                                     <!-- Coffee Acidity -->
-                                     <div class="md-form">
-                                         <div class="form-group">
-                                             <label for="acidity">Coffee Acidity:</label>
-                                             <div class="acidity_rating">
-                                                 <input type="radio" id="acidity1" name="acidity_rating" value="1"><label for="acidity1">☆</label>
-                                                 <input type="radio" id="acidity2" name="acidity_rating" value="2"><label for="acidity2">☆</label>
-                                                 <input type="radio" id="acidity3" name="acidity_rating" value="3"><label for="acidity3">☆</label>
-                                                 <input type="radio" id="acidity4" name="acidity_rating" value="4"><label for="acidity4">☆</label>
-                                                 <input type="radio" id="acidity5" name="acidity_rating" value="5"><label for="acidity5">☆</label>
-                                             </div>
-                                             <span class="acidity-label">1: Not acidic, 5: Very acidic</span>
-                                         </div>
-                                     </div>
-
-                                     <!-- Coffee Roast -->
-                                     <div class="md-form">
-                                         <div class="form-group">
-                                             <label for="upRoast">Coffee Roast:</label>
-                                             <select class="form-control" id="upRoast" name="upRoast" required>
-                                                 <option value="Light">Light</option>
-                                                 <option value="Medium">Medium</option>
-                                                 <option value="Medium Dark">Medium Dark</option>
-                                                 <option value="Dark">Dark</option>
-                                                 <option value="Very Dark">Very Dark</option>
-                                             </select>
-                                         </div>
-                                     </div>
-
-                                     <!-- Coffee Strength -->
-                                     <div class="md-form">
-                                         <div class="form-group">
-                                             <label for="strength">Coffee Strength:</label>
-                                             <div class="strength_rating">
-                                                 <input type="radio" id="strength1" name="strength_rating" value="1"><label for="strength1">☆</label>
-                                                 <input type="radio" id="strength2" name="strength_rating" value="2"><label for="strength2">☆</label>
-                                                 <input type="radio" id="strength3" name="strength_rating" value="3"><label for="strength3">☆</label>
-                                                 <input type="radio" id="strength4" name="strength_rating" value="4"><label for="strength4">☆</label>
-                                                 <input type="radio" id="strength5" name="strength_rating" value="5"><label for="strength5">☆</label>
-                                             </div>
-                                             <span class="strength-label">1: Less caffeine, 5: More caffeine</span>
-                                         </div>
-                                     </div>
-
-                                     <input type="hidden" id="category_id" name="category_id" value="">
-                                     <!-- Product Category -->
-                                     <div class="md-form">
-                                         <div class="form-group">
-                                             <label for="upCategory">Coffee Category</label>
-                                             <select class="form-control" id="upCategory" name="upCategory" required>
-                                                 <option value="1">Coffee Bean</option>
-                                                 <option value="2">Coffee Powder</option>
-                                             </select>
-                                         </div>
-                                     </div>
-
-                                     <div id="submitBtn" class="row d-flex justify-content-center align-content-center">
-                                         <button type="submit" name="updateData" class="btn btn-primary rounded-lg">Save Changes</button>
-                                     </div>
-                                 </div>
-                             </form>
+                             <script>
+                                 new MultiSelectTag('country')
+                             </script>
                          </div>
                      </div>
                  </div>
