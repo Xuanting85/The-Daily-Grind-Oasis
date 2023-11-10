@@ -1,27 +1,9 @@
 $(document).ready(function(){
-    
-    /*updatePic = document.getElementById("update_pic");
-    profilePic = document.getElementById("profile_pic");
-    updatePic.addEventListener("change", function(event){
-        profilePic.src = URL.createObjectURL(event.target.files[0]);
-    });
-    
-    $("#removePicBtn").click(function(){
-        profilePic.src = 'images/blank_profile.png';
-        $("#isRemove").val("True");
-    });*/
-    
     $("#confirmAddressBtn").click(function(){
-        var address = "";
-        $(".addressInput").each(function(){
-            $("#" + $(this).attr("name")).val($(this).val());
-            address += $(this).val() + ", ";
-        });
-        address = address.substring(0, address.length-2).toUpperCase();
-        $("#editAddressModal").modal("toggle");
-        $("#address").val(address);
+        // Submit the form directly
+        $("#confirmAddressForm").submit();
     });
-    
+
     var profile_arr = [];
 
     $("#editBtn").click(enableEdit);
@@ -74,10 +56,8 @@ $(document).ready(function(){
             $("#email").val(profile_arr[3]);
             $("#contact").val(profile_arr[4]);
             $("#address").val(profile_arr[5]);
-            $("#profile_pic").attr("src", profile_arr[6]);
 
             $("#editAddressBtn").css("display", "none");
         }
     }
-
 });

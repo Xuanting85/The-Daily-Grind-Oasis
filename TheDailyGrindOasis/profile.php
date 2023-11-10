@@ -4,6 +4,7 @@
 <head>
     <?php include "includes/head.inc.php"; ?>
     <link rel="stylesheet" href="css/profile.css">
+    <script src="address.js"></script>
     <title>My Profile</title>
 </head>
 
@@ -44,17 +45,19 @@
         }
 
         $stmt = $conn->prepare("SELECT * FROM tdgo.address WHERE member_id=?;");
+        
+        //shows address of members that got address, if dont have adddress it will display --
 
         $stmt->bind_param("s", $_SESSION['user_id']);
         $stmt->execute();
         $result = $stmt->get_result();
         if ($result->num_rows > 0) {
             $row = $result->fetch_assoc();
-            $address .= strtoupper($row["country"]) . ", ";
             $address .= strtoupper($row["block_num"]) . ", ";
             $address .= strtoupper($row["street_name"]) . ", ";
-            $address .= strtoupper($row["building_name"]) . ", ";
             $address .= strtoupper($row["unit_num"]) . ", ";
+            $address .= strtoupper($row["building_name"]) . ", ";
+            $address .= strtoupper($row["country"]) . ", ";
             $address .= strtoupper($row["postal_code"]);
         } else {
             $address = "--";
@@ -66,7 +69,7 @@
     $conn->close();
     ?>
 
-    <!-- ACCOUNT DELETION -->
+    <!-- ACCOUNT DELETION (tbc if wan use this)
     <div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="confirmationModal" aria-hidden="true">
         <div class="modal-dialog" role="alert">
             <div class="modal-content">
@@ -84,10 +87,10 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div>-->
     
-    <!-- ADD / EDIT ADDRESS ACTION -->
     
+    <!-- ADD / EDIT ADDRESS ACTION block_num, street_name, unit_num, building_name, country, postal_code,-->
     <div class="modal fade" id="editAddressModal" tabindex="-1" role="dialog" aria-labelledby="editAddressModal" aria-hidden="true">
         <div class="modal-dialog" role="alert">
             <div class="modal-content">
@@ -95,36 +98,48 @@
                     <h5 class="modal-title" id="editAddressModalLabel">Add / Edit Address</h5>
                 </div>
                 <div class="modal-body">
-                    <form>
-                        <div class="form-group">
-                            <label for="country">Country</label>
-                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"country\" placeholder=\"Enter your country\" value=\"" . $row["country"] . "\">" ?>
-                        </div>
+                    <form id="confirmAddressForm" action="processAddress.php" enctype="multipart/form-data" method="post">
+                        <?php
+                        $url = "http://" . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+                        $url_components = parse_url($url);
+                        parse_str($url_components['query'], $params);
+                        $error = $params["error"];
+
+                        if ($error == "1") {
+                            echo "<section class=\"error justify-content-center mb-5 pt-1\"><ul>";
+                            echo $_SESSION["errorMsg"];
+                            echo "</ul></section>";
+                        }
+                        ?>
                          <div class="form-group">
-                            <label for="building_name">Block Number</label>
-                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"block_num\" placeholder=\"Enter your block number. (Eg. BLK 111)\" value=\"" . $row["block_num"] . "\">" ?>
+                            <label for="block_num">Block Number</label>
+                            <input class="form-control" type="text" id="block_num" name="block_num" placeholder="Enter your Block Number (Eg. BLK 123)"> <!-- not required considering those dont live in blks-->
                         </div>
                         <div class="form-group">
                             <label for="street_name">Street Name</label>
-                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"street_name\" placeholder=\"Enter your street name. (Eg. Ang Mo Kio Ave 1) \" value=\"" . $row["street_name"] . "\">" ?>
-                        </div>
-                        <div class="form-group">
-                            <label for="building_name">Building Name</label>
-                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"building_name\" placeholder=\"Enter your building name. (Eg. The Costa Korna) \" value=\"" . $row["building_name"] . "\">" ?>
+                            <input class="form-control" type="text" id="street_name" name="street_name" placeholder="Enter your Street Name (Eg. Bedok Street 12)" required>
                         </div>
                         <div class="form-group">
                             <label for="unit_num">Unit No.</label>
-                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"unit_num\" placeholder=\"Enter your unit number. (Eg. #01-111)\" value=\"" . $row["unit_num"] . "\">" ?>
+                            <input class="form-control" type="text" id="unit_num" name="unit_num" placeholder="Enter your Unit Number (Eg. #05-123)" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="building_name">Building Name</label>
+                            <input class="form-control" type="text" id="building_name" name="building_name" placeholder="Enter your Building Name (Eg. The Whitewater)"> <!--not required considering those dont live in condos/bungalws/-->
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Country</label>
+                            <input class="form-control" type="text" id="country" name="country" placeholder="Enter your Country" required>
                         </div>
                         <div class="form-group">
                             <label for="postal_code">Postal Code</label>
-                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"postal_code\" placeholder=\"Enter your Postal Code\" value=\"" . $row["postal_code"] . "\">" ?>
+                            <input class="form-control" type="text" id="postal_code" name="postal_code" placeholder="Enter your Postal Code (Eg. 510123)" required>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-light rounded-lg" data-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-secondary rounded-lg" id="confirmAddressBtn">Confirm</button>
+                    <button type="submit" class="btn btn-secondary rounded-lg" id="confirmAddressBtn">Confirm</button>
                 </div>
             </div>
         </div>
@@ -139,8 +154,7 @@
                     <h1 class="profile-heading">My Profile</h1>
                 </header>
                     
-                <!-- user profile details -->
-                
+            <!-- user profile details -->    
                     <div class="form-group editInput" id="usernameInputDiv">
                         <label for="username" class="col-form-label"><b>Name</b></label>
                         <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext editableInput\" name=\"username\" id=\"username\" value=\"" . $fname . " " . $lname . "\">" ?>

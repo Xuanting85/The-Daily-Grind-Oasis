@@ -1,21 +1,25 @@
 <?php
-    session_start();
+session_start();
+//block_num, street_name, unit_num, building_name, country, postal_code, member_id
+$block_num = $street_name = $unit_num = $building_name = $country = $postal_code = "";
+$errorMsg = "";
+$success = true;
 
-    $fname = $lname = $email = $contact = $errorMsg = "";
-    $country = $block_num = $street_name = $building_name = $unit_num = $postal_code = "";
-    $success = true;
-    
-    // initialise country
-    if (empty($_POST["country"])) {
-        $errorMsg .= "Country is required.<br>";
-        $success = false;
-    } else {
-        $country = sanitize_input($_POST["country"]);
-    }
-    
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Debugging: Check if POST data is being received properly
+    var_dump($_POST); // Check the received POST data
+
+    $block_num = sanitize_input($_POST["block_num"]);
+    $street_name = sanitize_input($_POST["street_name"]);
+    $unit_num = sanitize_input($_POST["unit_num"]);
+    $building_name = sanitize_input($_POST["building_name"]);
+    $country = sanitize_input($_POST["country"]);
+    $postal_code = sanitize_input($_POST["postal_code"]);
+
+    //EXTRACT FORM DATA   
     //initialise block
     if (empty($_POST["block_num"])) {
-        $errorMsg .= "Block number is required.<br>";
+        $errorMsg .= "<li>Block number is required.</li>";
         $success = false;
     } else {
         $block_num = sanitize_input($_POST["block_num"]);
@@ -23,10 +27,18 @@
     
     //initialise street
     if (empty($_POST["street_name"])) {
-        $errorMsg .= "Street name is required.<br>";
+        $errorMsg .= "<li>Street name is required.</li>";
         $success = false;
     } else {
         $street_name = sanitize_input($_POST["street_name"]);
+    }
+
+     //init unit_num 
+    if (empty($_POST["unit_num"])) {
+        $errorMsg .= "<li>Unit number is required.</li>";
+        $success = false;
+    } else {
+        $unit_num = sanitize_input($_POST["unit_num"]);
     }
 
     //initialise building name, building name not so important 
@@ -34,64 +46,72 @@
         $building_name = sanitize_input($_POST["building_name"]);
     }
     
-    //init unit_num 
-    if (empty($_POST["unit_num"])) {
-        $errorMsg .= "Unit number is required.<br>";
+    // initialise country
+    if (empty($_POST["country"])) {
+        $errorMsg .= "<li>Country is required.</li>";
         $success = false;
     } else {
-        $street = sanitize_input($_POST["unit_num"]);
+        $country = sanitize_input($_POST["country"]);
     }
-    
+
     //initiialise postal_code 
     if (empty($_POST["postal_code"])) {
-        $errorMsg .= "Postal code is required.<br>";
+        $errorMsg .= "<li>Postal code is required.</li>";
         $success = false;
     } else {
-        $building = sanitize_input($_POST["postal_code"]);
+        $postal_code = sanitize_input($_POST["postal_code"]);
     }
     
+    // Debugging: Display any errors detected
+    if (!empty($errorMsg)) {
+        $_SESSION['error_message'] = $errorMsg;
+        header("Location: ./profile.php");
+        exit;
+    }
+}
     
-    if($success){
-        // Create database connection.
-        $config = parse_ini_file('../../private/db-config.ini');
-        $conn = new mysqli($config['servername'], $config['username'],
-                $config['password'], $config['dbname']);
+if($success){
+    // Create database connection.
+    $config = parse_ini_file('../../private/db-config.ini');
+    $conn = new mysqli($config['servername'], $config['username'],
+            $config['password'], $config['dbname']);
         
-        // Check connection
-        if ($conn->connect_error) {
-            echo "Connection failed";
+    // Check connection
+    if ($conn->connect_error) {
+        $errorMsg = "Connection failed: " . $conn->connect_error;
+        $success = false;
+    } else {
+        $stmt = $conn->prepare("INSERT INTO tdgo.address (block_num, street_name, unit_num, building_name, country, postal_code, member_id) "
+            ."VALUES (?, ?, ?, ?, ?, ?, ?)"
+            ."ON DUPLICATE KEY UPDATE block_num=?, street_name=?, unit_num=?, building_name=?, country=?, postal_code=?, member_id=? ;");    
+
+
+        // Bind parameters
+        $stmt->bind_param("ssssssssssssss",
+            //$block_num, $street_name, $unit_num, $building_name, $country, $postal_code, $_SESSION['user_id'],
+            $block_num, $street_name, $unit_num, $building_name, $country, $postal_code, $_SESSION['user_id']
+        );
+        $stmt->execute();
+
+        // Execute query
+        if ($stmt->execute()) {
+            $_SESSION['success_message'] = "Address details updated successfully!";
         } else {
-            /*Prepare the statement:
-            $stmt = $conn->prepare("UPDATE tdgo.oasis_members SET fname=?, lname=?, email=?, contact_no=?, profile_pic=? WHERE member_id=?;");
-
-            // Bind & execute the query statement:
-            $stmt->bind_param("ssssss", $fname, $lname, $e  mail, $contact, $upload_path, $_SESSION['user_id']);
-            $stmt->execute();*/
-            if($country != ""){
-                $stmt = $conn->prepare("INSERT INTO tdgo.address(country, block_num, street_name, building_name, unit_num, postal_code, member_id) "
-                    . "VALUES (?, ?, ?, ?, ?, ?, ?, ?) "
-                    . "ON DUPLICATE KEY UPDATE country=?, block_num=?, street_name=?, building_name=?, unit_num=?, postal_code=?, member_id=? ;");
-
-                // Bind & execute the query block_numment:
-                $stmt->bind_param("ssssssssssssssss", $country, $block_num, $street_name, $postal_code, $unit_num, $street, $building, $_SESSION['user_id'], $country, $block_num, $street_name, $building_name, $unit_num, $postal_code, $_SESSION['user_id']);
-                $stmt->execute();
-            }
-
-            
-
-            $stmt->close();
+            $_SESSION['error_message'] = "Error updating address details: " . $conn->error;
         }
-        $conn->close();
-    }
-    
-    $_SESSION['user'] = $fname." ".$lname;
-    header("Location: ./profile.php");
-    exit;
 
-    function sanitize_input($data) {
-        $data = trim($data);
-        $data = stripslashes($data);
-        $data = htmlspecialchars($data);
-        return $data;
+        $stmt->close();
+        $conn->close();
+
+        header("Location: ./profile.php");
+        exit;
     }
+}
+
+function sanitize_input($data) {
+    $data = trim($data);
+    $data = stripslashes($data);
+    $data = htmlspecialchars($data);
+    return $data;
+}
 ?>
