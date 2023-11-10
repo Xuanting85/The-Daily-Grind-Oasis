@@ -3,7 +3,7 @@ session_start();
 //block_num, street_name, unit_num, building_name, country, postal_code, member_id
 $block_num = $street_name = $unit_num = $building_name = $country = $postal_code = "";
 $errorMsg = "";
-//$success = true;
+$success = true;
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Debugging: Check if POST data is being received properly
@@ -81,10 +81,9 @@ if($success){
         $errorMsg = "Connection failed: " . $conn->connect_error;
         $success = false;
     } else {
-        $stmt = $conn->prepare("INSERT INTO tdgo.address (block_num, street_name, unit_num, building_name, country, postal_code, member_id) 
-            VALUES (?, ?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE    
-            block_num = VALUES(block_num), street_name = VALUES(street_name), unit_num = VALUES(unit_num), 
-            building_name = VALUES(building_name), country = VALUES(country), postal_code = VALUES(postal_code)");
+        $stmt = $conn->prepare("INSERT INTO tdgo.address (block_num, street_name, unit_num, building_name, country, postal_code, member_id) "
+            ."VALUES (?, ?, ?, ?, ?, ?, ?)"
+            ."ON DUPLICATE KEY UPDATE block_num=?, street_name=?, unit_num=?, building_name=?, country=?, postal_code=?, member_id=? ;");    
 
 
         // Bind parameters
@@ -92,6 +91,7 @@ if($success){
             //$block_num, $street_name, $unit_num, $building_name, $country, $postal_code, $_SESSION['user_id'],
             $block_num, $street_name, $unit_num, $building_name, $country, $postal_code, $_SESSION['user_id']
         );
+        $stmt->execute();
 
         // Execute query
         if ($stmt->execute()) {
