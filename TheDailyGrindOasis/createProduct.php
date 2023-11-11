@@ -1,11 +1,10 @@
 <?php
 
 // Initialize variables
-$pname = $pimage = $pdescription = $price = $bean_species = $countryName = $acidity_rating = $roast = $strength_rating = $category_id = $errorMsg = "";
+$pname = $pimage = $pdescription = $price = $bean_species = $country = $acidity = $roast = $strength = $category_id = $errorMsg = "";
 $success = true;
 $allowed_extensions = array("jpg", "jpeg", "png");
 
-include "includes/countrySelect.inc.php";
 
 // Validate Product Name
 if (empty($_POST["pname"])) {
@@ -44,7 +43,6 @@ if ($error !== 4) {
     }
 }
 
-
 // Validate Product Description
 if (empty($_POST["pdescription"])) {
     $errorMsg .= "Product description is required.<br>";
@@ -69,24 +67,20 @@ if (empty($_POST["bean_species"])) {
     $bean_species = sanitize_input($_POST["bean_species"]);
 }
 
-// Validate Country
+// Validate Country of Origin
 if (empty($_POST["country"])) {
     $errorMsg .= "Country is required.<br>";
     $success = false;
 } else {
-    $selectedCountries = $_POST["country"];
-    $countryNames = array_map(function ($code) use ($countries) {
-        return $countries[$code];
-    }, $selectedCountries);
-    $countryName = implode(', ', $countryNames);
+    $country = sanitize_input($_POST["country"]);
 }
 
 // Validate Acidity Rating
-if (empty($_POST["acidity_rating"])) {
+if (empty($_POST["acidity"])) {
     $errorMsg .= "Acidity rating is required.<br>";
     $success = false;
 } else {
-    $acidity_rating = sanitize_input($_POST["acidity_rating"]);
+    $acidity = sanitize_input($_POST["acidity"]);
 }
 
 // Validate Coffee Roast
@@ -98,11 +92,11 @@ if (empty($_POST["roast"])) {
 }
 
 // Validate Coffee Strength
-if (empty($_POST["strength_rating"])) {
-    $errorMsg .= "Coffee strength rating is required.<br>";
+if (empty($_POST["strength"])) {
+    $errorMsg .= "Strength rating is required.<br>";
     $success = false;
 } else {
-    $strength_rating = sanitize_input($_POST["strength_rating"]);
+    $strength = sanitize_input($_POST["strength"]);
 }
 
 // Validate Product Category
@@ -135,7 +129,7 @@ function sanitize_input($data)
 // Helper function to write product data to DB
 function saveProductToDB()
 {
-    global $pname, $upload_path, $pdescription, $price, $bean_species, $countryName, $acidity_rating, $roast, $strength_rating, $category_id, $errorMsg, $success;
+    global $pname, $upload_path, $pdescription, $price, $bean_species, $country, $acidity, $roast, $strength, $category_id, $errorMsg, $success;
 
     // Create database connection
     $config = parse_ini_file('../../private/db-config.ini');
@@ -150,7 +144,7 @@ function saveProductToDB()
         $stmt = $conn->prepare("INSERT INTO tdgo.products(pname, pimage, pdescription, pprice, bean_species, country_origin, acidity, roast, strength, category_id) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
 
         // Bind & execute the query statement
-        $stmt->bind_param("sssdssdsdd", $pname, $upload_path, $pdescription, $price, $bean_species, $countryName, $acidity_rating, $roast, $strength_rating, $category_id);
+        $stmt->bind_param("sssdssdsdd", $pname, $upload_path, $pdescription, $price, $bean_species, $country, $acidity, $roast, $strength, $category_id);
         if (!$stmt->execute()) {
             $errorMsg = "Execute failed: (" . $stmt->errno . ") " . $stmt->error;
             $success = false;

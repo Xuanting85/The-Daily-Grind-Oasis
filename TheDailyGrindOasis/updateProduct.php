@@ -1,6 +1,6 @@
 <?php
 // Initialize variables
-$uname = $uimg = $udescription = $uprice = $ubean_species = $countryName = $acidity_rating = $uroast = $strength_rating = $ucid = $errorMsg = "";
+$uname = $uimg = $udescription = $uprice = $ubean_species = $ucountry = $uacidity = $uroast = $ustrength = $ucid = $errorMsg = "";
 $success = true;
 
 // Validate Product Name
@@ -70,19 +70,15 @@ if (empty($_POST["ucountry"])) {
     $errorMsg .= "Country is required.<br>";
     $success = false;
 } else {
-    $selectedCountries = $_POST["ucountry"];
-    $countryNames = array_map(function ($code) use ($countries) {
-        return $countries[$code];
-    }, $selectedCountries);
-    $countryName = implode(', ', $countryNames);
+    $ucountry = sanitize_input($_POST["ucountry"]);
 }
 
 // Validate Acidity Rating
-if (empty($_POST["acidity_rating"])) {
+if (empty($_POST["uacidity"])) {
     $errorMsg .= "Acidity rating is required.<br>";
     $success = false;
 } else {
-    $acidity_rating = sanitize_input($_POST["acidity_rating"]);
+    $uacidity = sanitize_input($_POST["uacidity"]);
 }
 
 // Validate Coffee Roast
@@ -94,11 +90,11 @@ if (empty($_POST["uroast"])) {
 }
 
 // Validate Coffee Strength
-if (empty($_POST["strength_rating"])) {
-    $errorMsg .= "Coffee strength rating is required.<br>";
+if (empty($_POST["ustrength"])) {
+    $errorMsg .= "Strength rating is required.<br>";
     $success = false;
 } else {
-    $strength_rating = sanitize_input($_POST["strength_rating"]);
+    $ustrength = sanitize_input($_POST["ustrength"]);
 }
 
 // Validate Product Category
@@ -109,6 +105,14 @@ if (empty($_POST["ucid"])) {
     $ucid = sanitize_input($_POST["ucid"]);
 }
 
+// Helper function to sanitize input
+function sanitize_input($data)
+{
+    $data = trim($data);
+    $data = stripslashes($data);
+    $data = htmlspecialchars($data);
+    return $data;
+}
 
 // Create database connection
 $config = parse_ini_file('../../private/db-config.ini');
@@ -128,9 +132,9 @@ if ($conn->connect_error) {
         $uprice = $_POST['uprice'];
         $ubean_species = $_POST['ubean_species'];
         $countryName = $_POST['ucountry'];
-        $acidity_rating = $_POST['acidity_rating'];
+        $uacidity = $_POST['uacidity'];
         $uroast = $_POST['uroast'];
-        $strength_rating = $_POST['strength_rating'];
+        $ustrength = $_POST['ustrength'];
         $ucid = $_POST['ucid'];
 
         // Prepare the statement
@@ -140,7 +144,7 @@ if ($conn->connect_error) {
         );
 
         // Bind & execute the query statement
-        $stmt->bind_param("sssdssdsddi", $uname, $uimg, $udescription, $uprice, $ubean_species, $countryName, $acidity_rating, $uroast, $strength_rating, $ucid, $id);
+        $stmt->bind_param("sssdssdsddi", $uname, $uimg, $udescription, $uprice, $ubean_species, $ucountry, $uacidity, $uroast, $ustrength, $ucid, $id);
         $stmt->execute();
         $stmt->close();
 
@@ -154,13 +158,3 @@ if ($conn->connect_error) {
     }
 }
 $conn->close();
-
-
-// Helper function to sanitize input
-function sanitize_input($data)
-{
-    $data = trim($data);
-    $data = stripslashes($data);
-    $data = htmlspecialchars($data);
-    return $data;
-}

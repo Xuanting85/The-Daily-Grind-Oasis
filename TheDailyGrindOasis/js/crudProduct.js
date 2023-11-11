@@ -11,35 +11,17 @@ $(document).ready(function () {
         }).get();
 
         // Populate the edit form with existing data retrieved from row
-        $('#uid').val(data[0]);
-        $('#uname').val(data[1]);
-        $('#uimg').attr('src', data[2]);
-        $('#udescription').val(data[3]);
-        $('#uprice').val(data[4]);
-        $('#ubean_species').val(data[5]);
-        $('#ucountry').val(data[6]);
-
-        var acidityValue = data[7];
-        $('input[name="acidity_rating"]').each(function () {
-            if ($(this).val() == acidityValue) {
-                $(this).prop('checked', true);
-            } else {
-                $(this).prop('checked', false);
-            }
-        });
-
-        $('#uroast').val(data[8]);
-
-        var strengthValue = data[9];
-        $('input[name="strength_rating"]').each(function () {
-            if ($(this).val() == strengthValue) {
-                $(this).prop('checked', true);
-            } else {
-                $(this).prop('checked', false);
-            }
-        });
-
-        $('#ucid').val(data[10]);
+        $('#uid').val(data[0]); // product_id
+        $('#uname').val(data[1]); // pname
+        $('#uimg').attr('src', data[2]); // pimage
+        $('#udescription').val(data[3]); // pdescription
+        $('#uprice').val(data[4]); // pprice
+        $('#ubean_species').val(data[5]); // bean_species
+        $('#ucountry').val(data[6]); // country_origin
+        $('#uacidity').val(data[7]); // acidity
+        $('#uroast').val(data[8]); // roast
+        $('#ustrength').val(data[9]); // strength
+        $('#ucid').val(data[10]); // category_id
     });
 });
 
