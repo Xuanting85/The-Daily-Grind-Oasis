@@ -59,7 +59,7 @@
                             <input type='number' id="quantity" name='quantity' style='width:40px' value='1' min='1' max='20' required/>
                         <input type='submit' class="btn btn-primary" value="Add to Cart">
 		
-			</form>
+			            </form>
       
                     </div>
                 </div>

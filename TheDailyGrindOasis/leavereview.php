@@ -20,8 +20,8 @@
             <form action="processreview.php" method="post">
                 <input type="hidden" name="product_id" value="<?php echo $product_id; ?>">
                 <div class="form-group">
-                    <label for="username">Your Name:</label>
-                    <input type="text" class="form-control" id="username" name="username" required>
+                    <label for="email">Your Email:</label>
+                    <input type="text" class="form-control" id="email" name="email" required>
                 </div>
                 <div class="form-group">
                     <label for="rating">Rating:</label>
