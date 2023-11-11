@@ -164,7 +164,23 @@
                     </div>
                     <div class="form-group editInput">
                         <label for="address" class="col-form-label"><b>Address</b></label>
-                        <?php echo "<textarea rows=4 readonly class=\"form-control-plaintext\" name=\"address\" id=\"address\">" . $address . "</textarea>"; ?>
+                    </div>
+                    <div class="form-group editInput">
+                        <?php 
+                        if (!empty($row["block_num"])) {
+                            echo strtoupper($row["block_num"]) . ", ";
+                        }
+
+                        echo strtoupper($row["street_name"]) . ", ";
+                        echo strtoupper($row["unit_num"]) . ", ";
+
+                        if (!empty($row["building_name"])) {
+                            echo strtoupper($row["building_name"]) . ", ";
+                        }
+
+                        echo strtoupper($row["country"]) . ", ";
+                        echo strtoupper($row["postal_code"]);
+                        ?>
 
                     <!--buttons-->    
                     </div>
