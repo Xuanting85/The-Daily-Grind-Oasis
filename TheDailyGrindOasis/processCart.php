@@ -37,6 +37,26 @@
             // Get the member's email (you can replace this with your actual logic to get the email)
             $member_email = $email;
 
+            // Fetch cart information based on conditions
+            $query = "SELECT product_id, cart_quantity FROM cart WHERE email = ? AND status = 'Not Purchased'";
+            $stmt_cart = $conn->prepare($query);
+            $stmt_cart->bind_param("s", $member_email);
+            $stmt_cart->execute();
+            $result_cart = $stmt_cart->get_result();
+
+            // Process each item in the cart
+            while ($row_cart = $result_cart->fetch_assoc()) {
+                $cart_product_id = $row_cart['product_id'];
+                $cart_quantity = $row_cart['cart_quantity'];
+
+                // Update inventory quantity
+                $stmt_update_inventory = $conn->prepare("UPDATE inventory SET inv_quantity = inv_quantity - ? WHERE product_id = ?");
+                $stmt_update_inventory->bind_param("ii", $cart_quantity, $cart_product_id);
+                $stmt_update_inventory->execute();
+                $stmt_update_inventory->close();
+            }
+
+
             // Prepare and execute the stored procedure
             $stmt = $conn->prepare("CALL process_purchase(?, @success)");
             $stmt->bind_param("s", $member_email);
