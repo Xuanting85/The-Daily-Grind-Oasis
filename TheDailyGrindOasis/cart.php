@@ -44,7 +44,7 @@
                                         . "FROM tdgo.cart c "
                                         . "JOIN tdgo.products p ON c.product_id = p.product_id "
                                         . "WHERE c.email = ? "
-                                        . "AND c.status = 'none'";
+                                        . "AND c.status = 'Not Purchased'";
                                 $stmt = $conn->prepare($query);
                                 $stmt->bind_param("s", $email);
 

@@ -55,7 +55,7 @@
 
                 // Assuming you have a form input with the name "quantity"
                 $cart_quantity = $_POST["quantity"];
-                $stmt = $conn->prepare("INSERT INTO tdgo.cart (email, product_id, cart_quantity, status, last_cart_update) VALUES (?, ?, ?, 'none', CURRENT_TIMESTAMP)");
+                $stmt = $conn->prepare("INSERT INTO tdgo.cart (email, product_id, cart_quantity, status, last_cart_update) VALUES (?, ?, ?, 'Not Purchased', CURRENT_TIMESTAMP)");
                 $stmt->bind_param("sii", $email, $product_id, $cart_quantity);
                 if (!$stmt->execute()) {
                     $errorMsg = "Execute failed: (" . $stmt->errno . ") " . $stmt->error;
