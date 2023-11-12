@@ -4,7 +4,7 @@
     <head>
         <?php include "includes/head.inc.php"; ?>
         <link rel="stylesheet" href="css/profile.css">
-        <title>My Profile</title>
+        <title>Cart</title>
     </head>  
 
     <body>

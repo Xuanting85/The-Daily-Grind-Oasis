@@ -3,7 +3,7 @@
 
     <head>
         <?php include "includes/head.inc.php"; ?>
-        <link rel="stylesheet" href="css/about.css">
+        <link rel="stylesheet" href="css/cart.css">
         <title>My Cart</title>
     </head>
 
@@ -43,7 +43,8 @@
                                 $query = "SELECT c.cart_id, c.email, c.cart_quantity, c.status, p.pname, p.pdescription, p.pprice, p.pimage "
                                         . "FROM tdgo.cart c "
                                         . "JOIN tdgo.products p ON c.product_id = p.product_id "
-                                        . "WHERE c.email = ?";
+                                        . "WHERE c.email = ? "
+                                        . "AND c.status = 'none'";
                                 $stmt = $conn->prepare($query);
                                 $stmt->bind_param("s", $email);
 
@@ -52,11 +53,12 @@
 
                                 // Fetch the results and display in a table
                                 if ($result->num_rows > 0) {
-                                    echo "<table border='1'>";
-                                    echo "<tr><th>Product</th><th>Email</th><th>Product Name</th><th>Product Description</th><th>Product Price</th><th>Cart Quantity</th></tr>";
+                                    echo "<table class='styled-table'>";
+                                    echo "<thead><tr><th>Product</th><th>Email</th><th>Product Name</th><th>Product Description</th><th>Product Price</th><th>Cart Quantity</th></tr></thead>";
+                                    echo "<tbody>";
                                     while ($row = $result->fetch_assoc()) {
                                         echo "<tr>";
-                                        echo "<td><img src='" . $row['pimage'] . "' alt='Product Image' style='width: 70%; margin: auto'></td>";
+                                        echo "<td><img src='" . $row['pimage'] . "' alt='Product Image' class='product-image'></td>";
                                         echo "<td>" . $row['email'] . "</td>";
                                         echo "<td>" . $row['pname'] . "</td>";
                                         echo "<td>" . $row['pdescription'] . "</td>";
@@ -64,17 +66,52 @@
                                         echo "<td>" . $row['cart_quantity'] . "</td>";
                                         echo "</tr>";
                                     }
+                                    echo "</tbody>";
                                     echo "</table>";
+                                    ?>
+                                    <div class="col-lg-6">
+                                        <form method="post" action="processCart.php">
+                                            <button type="submit" name="checkout" class="btn btn-primary" >Check Out</button>
+                                        </form>
+                                    </div>
+                                    <?php
                                 } else {
                                     echo "Your cart is empty";
+                                    ?>
+                                    <a href="profile.php" class="btn btn-primary">View purchase History</a>
+                                    <?php
                                 }
-
-                                $stmt->close();
-                                $conn->close();
                                 ?>
                             </div>
                         </div>
                     </div>
+                    <?php
+                    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['checkout'])) {
+                        // Get the member's email (you can replace this with your actual logic to get the email)
+                        $member_email = $email;
+
+                        // Prepare and execute the stored procedure
+                        $stmt = $conn->prepare("CALL process_purchase(?, @success)");
+                        $stmt->bind_param("s", $member_email);
+                        $stmt->execute();
+
+                        // Retrieve the output variable from the stored procedure
+                        $result = $conn->query("SELECT @success AS success");
+                        $row = $result->fetch_assoc();
+                        $success = $row['success'];
+
+                        // Check the success status
+                        if ($success) {
+                            echo "Purchase successful!";
+                        } else {
+                            echo "Purchase failed.";
+                        }
+
+                        // Close the statement
+                        $stmt->close();
+                        $conn->close();
+                    }
+                    ?>
                 </div>
             </div>
         </section>
