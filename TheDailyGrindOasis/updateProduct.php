@@ -131,7 +131,7 @@ if ($conn->connect_error) {
         $udescription = $_POST['udescription'];
         $uprice = $_POST['uprice'];
         $ubean_species = $_POST['ubean_species'];
-        $countryName = $_POST['ucountry'];
+        $ucountry = $_POST['ucountry'];
         $uacidity = $_POST['uacidity'];
         $uroast = $_POST['uroast'];
         $ustrength = $_POST['ustrength'];
@@ -150,7 +150,7 @@ if ($conn->connect_error) {
 
         // Set a session variable to display the alert message on products table page
         session_start();
-        $_SESSION['success_msg'] = "Product $name successfully updated";
+        $_SESSION['success_msg'] = "Product $uname successfully updated";
 
         // redirect back to the products table page
         header("Location: admin.php");

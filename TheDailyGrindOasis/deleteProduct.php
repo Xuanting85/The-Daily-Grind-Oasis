@@ -27,7 +27,7 @@ if (isset($_POST['deleteData'])) {
         // Set a session variable to display the alert message on the products table page
         session_start();
         if ($success) {
-            $_SESSION['success_msg'] = "Product ID: $delId successfully deleted";
+            $_SESSION['success_msg'] = "Product ID $delId successfully deleted";
         } else {
             $_SESSION['error_msg'] = "Failed to delete product: $errorMsg";
         }
