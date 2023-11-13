@@ -8,6 +8,14 @@
  <body>
      <?php include "includes/nav.inc.php"; ?>
 
+     <?php
+        if (!isset($_SESSION["loggedin"]) || !isset($_SESSION["user_type"]) || $_SESSION["loggedin"] !== true || $_SESSION["user_type"] !== "admin") {
+            // user is not logged in or not logged in as admin, show warning message
+            include "forbiddenAccess.php";
+            exit();
+        }
+        ?>
+
      <main class="container-fluid">
          <div class="col-sm-12 text-center mt-5">
              <section id="product-table">
