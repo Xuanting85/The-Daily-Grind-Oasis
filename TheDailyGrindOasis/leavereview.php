@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
 
 <head>
     <?php include "includes/head.inc.php"; ?>
-    <link rel="stylesheet" href="css/leavereview.css"> 
+    <link rel="stylesheet" href="css/leavereview.css">
     <title>Leave a Review</title>
 </head>
 
@@ -15,9 +14,9 @@
         if (isset($_GET['product_id'])) {
             // Get the product_id from the URL
             $product_id = $_GET['product_id'];
-            ?>
+        ?>
             <h2>Leave a Review</h2>
-            <form action="processreview.php" method="post">
+            <form>
                 <input type="hidden" name="product_id" value="<?php echo $product_id; ?>">
                 <div class="form-group">
                     <label for="email">Your Email:</label>
@@ -39,12 +38,18 @@
                 </div>
                 <button type="submit" class="btn btn-primary">Submit Review</button>
             </form>
-            <?php
+        <?php
         } else {
             echo "Invalid product ID.";
         }
         ?>
     </div>
+    <script src="https://www.gstatic.com/firebasejs/8.2.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.2.1/firebase-firestore.js"></script>
+    <script src="js/review.js"></script>
+
+
+    <?php include "includes/footer.inc.php"; ?>
 </body>
 
 </html>
