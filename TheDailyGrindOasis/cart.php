@@ -54,7 +54,7 @@
                                 // Fetch the results and display in a table
                                 if ($result->num_rows > 0) {
                                     echo "<table class='styled-table'>";
-                                    echo "<thead><tr><th>Product</th><th>Email</th><th>Product Name</th><th>Product Description</th><th>Product Price</th><th>Cart Quantity</th></tr></thead>";
+                                    echo "<thead><tr><th>Product</th><th>Email</th><th>Product Name</th><th>Product Description</th><th>Product Price</th><th>Cart Quantity</th><th>Remove From Cart</th></tr></thead>";
                                     echo "<tbody>";
                                     while ($row = $result->fetch_assoc()) {
                                         echo "<tr>";
@@ -64,6 +64,12 @@
                                         echo "<td>" . $row['pdescription'] . "</td>";
                                         echo "<td>" . $row['pprice'] . "</td>";
                                         echo "<td>" . $row['cart_quantity'] . "</td>";
+                                        echo "<td>"
+                                                ."<form method='post' action='processCart.php'>"
+                                                . "<input type='hidden' name='cart_id' value='" . $row['cart_id'] . "'>"
+                                                . "<button type='submit' name='remove' class='btn btn-danger'>Remove</button>"
+                                                . "</form>"
+                                                . "</td>";
                                         echo "</tr>";
                                     }
                                     echo "</tbody>";

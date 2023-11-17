@@ -81,6 +81,37 @@
                 . 'href="cart.php">Return to Cart'
                 . '</a></div>';
             }
+        }
+
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['remove'])) {
+            // Get the member's email
+            $member_email = $email;
+            $card_id = $_POST['card_id'];
+
+            // Fetch cart information based on conditions
+            $query_cart = "SELECT cart_id, product_id, cart_quantity FROM tdgo.cart WHERE email = ? AND status = 'Not Purchased'";
+            $stmt_cart_items = $conn->prepare($query_cart);
+            $stmt_cart_items->bind_param("s", $member_email);
+            $stmt_cart_items->execute();
+            $result_cart_items = $stmt_cart_items->get_result();
+
+            // Process each item in the cart
+            while ($row_cart_items = $result_cart_items->fetch_assoc()) {
+                $cart_id = $row_cart_items['cart_id'];
+                $cart_product_id = $row_cart_items['product_id'];
+                $cart_quantity = $row_cart_items['cart_quantity'];
+
+                // Remove the item from the cart
+                $stmt_remove_cart_item = $conn->prepare("DELETE FROM cart WHERE cart_id = ?");
+                $stmt_remove_cart_item->bind_param("i", $cart_id);
+                $stmt_remove_cart_item->execute();
+                $stmt_remove_cart_item->close();
+            }
+
+            // Redirect back to the cart page after removal
+            header("Location: cart.php");
+            exit();
 
             // Close the statement
             $stmt->close();
