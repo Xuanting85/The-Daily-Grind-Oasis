@@ -46,7 +46,7 @@
                         <!-- Add more details as needed -->
 
                         <!-- Button for leaving a review -->
-                        <a href="leavereview.php?product_id=<?php echo $product['product_id']; ?>" class="btn btn-primary">Leave a Review</a>
+                        <a href="review.php?product_id=<?php echo $product['product_id']; ?>" class="btn btn-primary">Leave a Review</a>
                         <!-- Add a back button to return to the product catalog -->
                         <a href="products.php" class="btn btn-primary">Back to Product Catalog</a>
 

@@ -1,8 +1,6 @@
-<!DOCTYPE html>
-
 <head>
     <?php include "includes/head.inc.php"; ?>
-    <link rel="stylesheet" href="css/leavereview.css">
+    <link rel="stylesheet" href="css/review.css">
     <title>Leave a Review</title>
 </head>
 
@@ -14,13 +12,20 @@
         if (isset($_GET['product_id'])) {
             // Get the product_id from the URL
             $product_id = $_GET['product_id'];
+
+            // Check if the user is logged in
+            session_start();
+            $loggedIn = isset($_SESSION['email']);
+            $emailValue = $loggedIn ? $_SESSION['email'] : '';
+            $emailRequired = $loggedIn ? 'readonly' : 'required';
         ?>
             <h2>Leave a Review</h2>
-            <form>
+            <form action="" id="reviewForm">
                 <input type="hidden" name="product_id" value="<?php echo $product_id; ?>">
                 <div class="form-group">
                     <label for="email">Your Email:</label>
-                    <input type="text" class="form-control" id="email" name="email" required>
+                    <!-- Set the value and required attribute dynamically -->
+                    <input type="text" class="form-control" id="email" name="email" value="<?php echo $emailValue; ?>" <?php echo $emailRequired; ?>>
                 </div>
                 <div class="form-group">
                     <label for="rating">Rating:</label>
@@ -48,8 +53,5 @@
     <script src="https://www.gstatic.com/firebasejs/8.2.1/firebase-firestore.js"></script>
     <script src="js/review.js"></script>
 
-
     <?php include "includes/footer.inc.php"; ?>
 </body>
-
-</html>
