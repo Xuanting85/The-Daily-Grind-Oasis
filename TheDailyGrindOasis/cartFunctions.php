@@ -39,7 +39,7 @@
                 $success = false;
             } else {
                 session_start();
-                // Assuming you have the user's user_id stored in a session variable
+                //user's user_id stored in a session variable
                 $member_id = $_SESSION['user_id'];
 
                 // Retrieve the user's email from the oasis_member table
