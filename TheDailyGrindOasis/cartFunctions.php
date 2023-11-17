@@ -49,23 +49,42 @@
                 $stmt_email->bind_result($email);
                 $stmt_email->fetch();
                 $stmt_email->close();
-                
-                // Assuming you have the product_id stored in a session variable
+
+                // product_id stored in a session variable
                 $product_id = $_POST["product_id"];
 
-                // Assuming you have a form input with the name "quantity"
+                // form input with the name "quantity"
                 $cart_quantity = $_POST["quantity"];
-                $stmt = $conn->prepare("INSERT INTO tdgo.cart (email, product_id, cart_quantity, status, last_cart_update) VALUES (?, ?, ?, 'Not Purchased', CURRENT_TIMESTAMP)");
-                $stmt->bind_param("sii", $email, $product_id, $cart_quantity);
-                if (!$stmt->execute()) {
-                    $errorMsg = "Execute failed: (" . $stmt->errno . ") " . $stmt->error;
-                    $success = false;
+
+                // Check if the product already exists in the cart for the same user
+                $stmt_check_cart = $conn->prepare("SELECT cart_quantity FROM tdgo.cart WHERE email = ? AND product_id = ? AND status = 'Not Purchased'");
+                $stmt_check_cart->bind_param("si", $email, $product_id);
+                $stmt_check_cart->execute();
+                $stmt_check_cart->store_result();
+
+                if ($stmt_check_cart->num_rows > 0) {
+                    // Product already exists in the cart; update the quantity
+                    $stmt_update_quantity = $conn->prepare("UPDATE tdgo.cart SET cart_quantity = cart_quantity + ? WHERE email = ? AND product_id = ? AND status = 'Not Purchased'");
+                    $stmt_update_quantity->bind_param("isi", $cart_quantity, $email, $product_id);
+                    $stmt_update_quantity->execute();
+                    $stmt_update_quantity->close();
+                } else {
+                    // Product does not exist in the cart; insert a new row
+                    $stmt_insert_cart = $conn->prepare("INSERT INTO tdgo.cart (email, product_id, cart_quantity, status, last_cart_update) VALUES (?, ?, ?, 'Not Purchased', CURRENT_TIMESTAMP)");
+                    $stmt_insert_cart->bind_param("sii", $email, $product_id, $cart_quantity);
+                    if (!$stmt_insert_cart->execute()) {
+                        $errorMsg = "Execute failed: (" . $stmt_insert_cart->errno . ") " . $stmt_insert_cart->error;
+                        $success = false;
+                    }
+                    $stmt_insert_cart->close();
                 }
-                $stmt->close();
+
+                $stmt_check_cart->close();
             }
+
             $conn->close();
         }
         ?>
-    <?php include "includes/footer.inc.php"; ?>
+        <?php include "includes/footer.inc.php"; ?>
     </body>
 </html>
