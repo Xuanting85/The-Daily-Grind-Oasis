@@ -57,27 +57,6 @@
     $conn->close();
     ?>
 
-    <!-- ACCOUNT DELETION (tbc if wan use this)
-        <div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="confirmationModal" aria-hidden="true">
-            <div class="modal-dialog" role="alert">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="confirmationModalLabel">Confirm Account Deletion</h5>
-                    </div>
-                    <div class="modal-body">
-                        Deletion of your account will erase all records in relation to
-                        your account. This includes personal information, purchase history etc.<br><br><b>WARNING: This action is non-reversible</b><br><br>If you
-                        would still like to proceed, press <b><i>Confirm</i></b>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-light rounded-lg" data-dismiss="modal">Cancel</button>
-                        <a href="removeUser.php" class="button">Confirm</a>
-                    </div>
-                </div>
-            </div>
-        </div>-->
-
-
     <!-- ADD / EDIT ADDRESS ACTION block_num, street_name, unit_num, building_name, country, postal_code -->
     <div class="modal fade" id="editAddressModal" tabindex="-1" role="dialog" aria-labelledby="editAddressModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="alert">
@@ -94,11 +73,11 @@
                         </div>
                         <div class="form-group">
                             <label for="street_name">Street Name</label>
-                            <input class="form-control" type="text" id="street_name" required name="street_name" placeholder="Enter your Street Name (Eg. Bedok Street 12)">
+                            <input class="form-control" type="text" id="street_name" name="street_name" placeholder="Enter your Street Name (Eg. Bedok Street 12)" required>
                         </div>
                         <div class="form-group">
                             <label for="unit_num">Unit No.</label>
-                            <input class="form-control" type="text" id="unit_num" required name="unit_num" placeholder="Enter your Unit Number (Eg. #05-123)">
+                            <input class="form-control" type="text" id="unit_num" name="unit_num" placeholder="Enter your Unit Number (Eg. #05-123)" required>
                         </div>
                         <div class="form-group">
                             <label for="building_name">Building Name</label>
@@ -106,11 +85,11 @@
                         </div>
                         <div class="form-group">
                             <label for="country">Country</label>
-                            <input class="form-control" type="text" id="country" required name="country" placeholder="Enter your Country">
+                            <input class="form-control" type="text" id="country" name="country" value="SINGAPORE" required readonly>
                         </div>
                         <div class="form-group">
                             <label for="postal_code">Postal Code</label>
-                            <input class="form-control" type="number" id="postal_code" required name="postal_code" placeholder="Enter your Postal Code (Eg. 510123)">
+                            <input class="form-control" type="number" id="postal_code" name="postal_code" placeholder="Enter your Postal Code (Eg. 510123)" required>
                         </div>
                         <div class="modal-footer"> <!-- modal footer to form group-->
                             <button class="btn btn-light rounded-lg" data-dismiss="modal">Cancel</button>
@@ -125,7 +104,7 @@
     <!-- USER PROFILE INTERFACE -->
     <main class="container-fluid">
         <div class="row align-items-start">
-            <div class="col-sm-3 profile-bg-color text-black text-center py-5">
+            <div class="col-sm-3 profile-bg-color text-black text-center py-3">
                 <header>
                     <img src="images/user_avatar.png" alt="User Avatar" class="user-avatar">
                     <h1 class="profile-heading">My Profile</h1>
@@ -183,7 +162,7 @@
             </div>
 
             <!--user purchase hist-->
-            <div class="col-sm-9 text-center mt-5">
+            <div class="col-sm-9 text-center mt-4">
                 <section id="purchase-history">
                     <header>
                         <h2>Purchase History</h2>
@@ -228,7 +207,7 @@
                                 echo "<tbody>";
                                 while ($row = $result->fetch_assoc()) {
                                     echo "<tr>";
-                                    echo "<td><img src='" . $row['pimage'] . "' alt='Product Image' class='product-image' style='width: 45%;' style='margin: auto;'></td>";
+                                    echo "<td><img src='" . $row['pimage'] . "' alt='Product Image' class='product-image' style='width: 20%;'></td>";
                                     echo "<td>" . $row['email'] . "</td>";
                                     echo "<td>" . $row['pname'] . "</td>";
                                     echo "<td>" . $row['pdescription'] . "</td>";
