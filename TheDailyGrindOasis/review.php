@@ -8,7 +8,7 @@
 
 <body>
     <?php include "includes/nav.inc.php"; ?>
-    <div class="container mt-5">
+    <div class="container mt-6">
         <?php
         // Check if the product_id is set in the URL
         if (isset($_GET['product_id'])) {

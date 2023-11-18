@@ -13,10 +13,10 @@ const firebaseConfig = {
 // Initialize firebase
 firebase.initializeApp(firebaseConfig);
 
-// Reference database
+// Reference database named "reviews"
 var reviewsDB = firebase.database().ref("reviews");
 
-document.getElementById("reviews").addEventListener("submit", submitForm);
+document.getElementById("reviewForm").addEventListener("submit", submitForm);
 
 function submitForm(e) {
     e.preventDefault();
@@ -28,7 +28,7 @@ function submitForm(e) {
     saveMessages(email, rating, comment);
 
     // Clear form
-    document.getElementById("contactForm").reset();
+    document.getElementById("reviewForm").reset();
 }
 
 const saveMessages = (email, rating, comment) => {

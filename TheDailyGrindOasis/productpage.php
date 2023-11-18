@@ -7,7 +7,7 @@
 
 <body>
     <?php include "includes/nav.inc.php"; ?>
-    <div class="container mt-5">
+    <div class="container pt-5">
         <?php
         // Create database connection.
         $config = parse_ini_file('../../private/db-config.ini');
@@ -33,12 +33,12 @@
             // Check if the product exists
             if ($result->num_rows > 0) {
                 $product = $result->fetch_assoc();
-        ?>
+                ?>
                 <div class="row">
                     <div class="col-lg-6">
-                        <img src="./<?php echo $product["pimage"]; ?>" class="img-fluid" alt="Product Image" style="width: 50%; display: block; margin: auto">
+                        <img src="./<?php echo $product["pimage"]; ?>" class="img-fluid" alt="Product Image" style="width: 50%; display: block; margin: auto; margin-top: 50px; margin-bottom: 50px;">
                     </div>
-                    <div class="col-lg-6">
+                    <div class="col-lg-6" style="margin-top: 50px; margin-bottom: 50px;">
                         <h1><strong><?php echo $product["pname"]; ?></strong></h1>
                         <p><strong>Description:</strong> <?php echo $product["pdescription"]; ?></p>
                         <p><strong>Price:</strong> $<?php echo $product["pprice"]; ?></p>
@@ -48,19 +48,27 @@
                         <p><strong>Roast:</strong> <?php echo $product["roast"]; ?></p>
 
                         <!-- Button for leaving a review -->
-                        <a href="review.php?product_id=<?php echo $product['product_id']; ?>" class="btn btn-primary">Leave a Review</a>
-                        <!-- Add a back button to return to the product catalog -->
-                        <a href="products.php" class="btn btn-primary">Back to Product Catalog</a>
+                        <form action="review.php" method="get" style="display: inline-block;">
+                            <input type="hidden" name="product_id" value="<?php echo $product['product_id']; ?>">
+                            <button type="submit" class="btn btn-primary">Leave a Review</button>
+                        </form>
 
+                        <form action="products.php" method="get" style="display: inline-block; margin-left: 10px;">
+                            <button type="submit" class="btn btn-primary">Back to Product Catalog</button>
+                        </form>
+
+                        <br>
+
+                        <!-- Form for adding to cart -->
                         <form action='cartFunctions.php' method='post'>
                             <input type='hidden' name='product_id' value='<?php echo $product_id ?>' />
                             <label for="quantity">Quantity:</label>
-                            <input type='number' id="quantity" name='quantity' style='width:40px' value='1' min='1' max='20' required />
-                            <input type='submit' class="btn btn-primary" value="Add to Cart">
+                            <input type='number' id="quantity" name='quantity' value='1' min='1' max='20' required />
+                            <button type='submit' class="btn btn-primary">Add to Cart</button>
                         </form>
                     </div>
                 </div>
-        <?php
+                <?php
             } else {
                 echo "Product not found.";
             }
