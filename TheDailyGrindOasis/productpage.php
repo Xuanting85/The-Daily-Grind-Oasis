@@ -36,14 +36,16 @@
         ?>
                 <div class="row">
                     <div class="col-lg-6">
-                        <img src="./<?php echo $product["pimage"]; ?>" class="img-fluid" alt="Product Image" style="width: 70%; margin: auto">
+                        <img src="./<?php echo $product["pimage"]; ?>" class="img-fluid" alt="Product Image" style="width: 50%; display: block; margin: auto">
                     </div>
                     <div class="col-lg-6">
-                        <h1><?php echo $product["pname"]; ?></h1>
-                        <p>Description: <?php echo $product["pdescription"]; ?></p>
-                        <p>Price: $<?php echo $product["pprice"]; ?></p>
-                        <p>Country of Origin: <?php echo $product["country_origin"]; ?></p>
-                        <!-- Add more details as needed -->
+                        <h1><strong><?php echo $product["pname"]; ?></strong></h1>
+                        <p><strong>Description:</strong> <?php echo $product["pdescription"]; ?></p>
+                        <p><strong>Price:</strong> $<?php echo $product["pprice"]; ?></p>
+                        <p><strong>Country of Origin:</strong> <?php echo $product["country_origin"]; ?></p>
+                        <p><strong>Acidity:</strong> <?php echo $product["acidity"]; ?></p>
+                        <p><strong>Strength:</strong> <?php echo $product["strength"]; ?></p>
+                        <p><strong>Roast:</strong> <?php echo $product["roast"]; ?></p>
 
                         <!-- Button for leaving a review -->
                         <a href="review.php?product_id=<?php echo $product['product_id']; ?>" class="btn btn-primary">Leave a Review</a>
@@ -55,9 +57,7 @@
                             <label for="quantity">Quantity:</label>
                             <input type='number' id="quantity" name='quantity' style='width:40px' value='1' min='1' max='20' required />
                             <input type='submit' class="btn btn-primary" value="Add to Cart">
-
                         </form>
-
                     </div>
                 </div>
         <?php

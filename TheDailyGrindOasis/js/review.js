@@ -1,3 +1,5 @@
+/* global firebase */
+
 const firebaseConfig = {
     apiKey: "AIzaSyCVlVf8tzYKlboOwtAlCOMRzu3_XcjBJVY",
     authDomain: "inf2003-project-403116.firebaseapp.com",
@@ -8,35 +10,36 @@ const firebaseConfig = {
     appId: "1:168278687060:web:331ef7b8893d20a93fdcc1",
 };
 
-// Initialize Firebase
+// Initialize firebase
 firebase.initializeApp(firebaseConfig);
 
-// Create Reference to Database (reviews)
-var reviewFormDB = firebase.database().ref("reviewForm");
+// Reference database
+var reviewsDB = firebase.database().ref("reviews");
 
-document.getElementById("reviewForm").addEventListener("submit", submitForm);
+document.getElementById("reviews").addEventListener("submit", submitForm);
 
 function submitForm(e) {
     e.preventDefault();
 
     var email = getElementVal("email");
     var rating = getElementVal("rating");
-    var review = getElementVal("review");
+    var comment = getElementVal("comment");
 
-    // saveMessage(email, rating, review);
+    saveMessages(email, rating, comment);
 
-    console.log(email, rating, review);
+    // Clear form
+    document.getElementById("contactForm").reset();
 }
 
-const saveMessage = (email, rating, review) => {
-    var newReviewForm = reviewFormDB.push();
+const saveMessages = (email, rating, comment) => {
+    var newContactForm = reviewsDB.push();
 
-    newReviewForm.set({
+    newContactForm.set({
         email: email,
         rating: rating,
-        review: review
+        comment: comment,
     });
-}
+};
 
 const getElementVal = (id) => {
     return document.getElementById(id).value;

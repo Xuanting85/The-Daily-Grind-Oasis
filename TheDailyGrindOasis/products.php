@@ -1,6 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-
 <head>
     <?php include "includes/head.inc.php"; ?>
     <link rel="stylesheet" href="css/products.css">
@@ -31,10 +28,9 @@
                     <div class="col-lg-4 col-md-6 mb-4">
                         <a href="productpage.php?product_id=<?php echo $row['product_id']; ?>" class="card-link">
                             <div class="card">
-                                <img src="./<?php echo $row["pimage"]?>" class="card-img-top" alt="Product Image" style="width: 70%; margin: auto">
+                                <img src="./<?php echo $row["pimage"]?>" class="card-img-topm mx-auto" alt="Product Image" style="width: 50%;">
                                 <div class="card-body">
                                     <h5 class="card-title"><?php echo $row["pname"]; ?></h5>
-                                    <p class="card-text">Description: <?php echo $row["pdescription"]; ?></p>
                                     <p class="card-text">Price: $<?php echo $row["pprice"]; ?></p>
                                     <p class="card-text">Country of Origin: <?php echo $row["country_origin"]; ?></p>
                                     <!-- Add more details as needed -->
@@ -49,8 +45,6 @@
             }
             ?>
         </div>
-
     </div>
+    <?php include "includes/footer.inc.php"; ?>
 </body>
-
-</html>
