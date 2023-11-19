@@ -13,7 +13,7 @@ $(document).ready(function () {
         // Populate the edit form with existing data retrieved from row
         $('#uid').val(data[0]);
         $('#uname').val(data[1]);
-        $('#uimg').attr('src' + data[2]);
+        $('#uimg').attr('src', data[2]);  // Fix: Corrected this line
         $('#udescription').val(data[3]);
         $('#uprice').val(data[4]);
         $('#ubean_species').val(data[5]);
@@ -24,7 +24,6 @@ $(document).ready(function () {
         $('#ucid').val(data[10]);
     });
 });
-
 
 // For Delete Product Modal
 $(document).ready(function () {

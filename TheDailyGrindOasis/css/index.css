@@ -1,102 +1,36 @@
-/*--------------------------------------------------------------
-# Hero Section
---------------------------------------------------------------*/
-#hero {
-    background-color: rgba(39, 37, 34, 0.8);
-    overflow: hidden;
-    padding: 0;
-  }
-  
-  #hero .carousel-item {
+.carousel-item {
     width: 100%;
     height: 100vh;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-  }
-  
-  #hero .carousel-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+}
 
-  #hero .carousel-item::before {
-    content: "";
-    background-color: rgba(12, 11, 10, 0.5);
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
-    bottom: 0;
-  }
-  
-  #hero .carousel-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: absolute;
-    bottom: 0;
-    top: 0;
-    left: 0;
-    right: 0;
-  }
-  
-  #hero .carousel-content {
-    text-align: center;
-  }
-  
-  #hero h2 {
-    color: #fff;
+.carousel-caption {
+    margin-top: 50px;
+    bottom: 250px;
+}
+
+.carousel-caption h2 {
+    color: #ffffff;
     margin-bottom: 30px;
-    font-size: 48px;
+    font-size: 50px;
     font-weight: 700;
-  }
-  
-  #hero h2 span {
+}
+
+.carousel-caption h2 span {
     color: #ffb03b;
-  }
-  
-  #hero p {
-    width: 80%;
-    -webkit-animation-delay: 0.4s;
-    animation-delay: 0.4s;
-    margin: 0 auto 30px auto;
-    color: #fff;
-  }
-  
-  #hero .carousel-inner .carousel-item {
-    transition-property: opacity;
-    background-position: center top;
-  }
-  
-  #hero .carousel-inner .carousel-item,
-  #hero .carousel-inner .active.carousel-item-start,
-  #hero .carousel-inner .active.carousel-item-end {
-    opacity: 0;
-  }
-  
-  #hero .carousel-inner .active,
-  #hero .carousel-inner .carousel-item-next.carousel-item-start,
-  #hero .carousel-inner .carousel-item-prev.carousel-item-end {
-    opacity: 1;
-    transition: 0.5s;
-  }
-  
-  #hero .carousel-inner .carousel-item-next,
-  #hero .carousel-inner .carousel-item-prev,
-  #hero .carousel-inner .active.carousel-item-start,
-  #hero .carousel-inner .active.carousel-item-end {
-    left: 0;
-    transform: translate3d(0, 0, 0);
-  }
-  
-  #hero .carousel-indicators li {
-    cursor: pointer;
-  }
-  
-  #hero .btn-menu,
-  #hero .btn-book {
+}
+
+.carousel-caption p {
+    width: 60%;
+    margin: 20px auto; /* Adjusted spacing */
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.carousel-caption a {
     font-weight: 600;
     font-size: 13px;
     letter-spacing: 1px;
@@ -107,31 +41,12 @@
     transition: 0.5s;
     line-height: 1;
     margin: 0 10px;
-    -webkit-animation-delay: 0.8s;
     animation-delay: 0.8s;
     color: #fff;
     border: 2px solid #ffb03b;
-  }
-  
-  #hero .btn-menu:hover,
-  #hero .btn-book:hover {
+}
+
+.carousel-caption a:hover {
     background: #ffb03b;
     color: #fff;
-  }
-
-  @media (max-width: 768px) {
-    #hero h2 {
-      font-size: 28px;
-    }
-  }
-  
-  @media (min-width: 1024px) {
-    #hero p {
-      width: 50%;
-    }
-  
-    #hero .carousel-control-prev,
-    #hero .carousel-control-next {
-      width: 5%;
-    }
-  }
+}
