@@ -1,8 +1,10 @@
 <head>
     <?php include "includes/head.inc.php"; ?>
     <link rel="stylesheet" href="css/review.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/7.14.1-0/firebase.js"></script>
-    <script src="js/review.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.6.0/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.6.0/firebase-database.js"></script>
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/review.js"></script>
     <title>Leave a Review</title>
 </head>
 
@@ -20,7 +22,7 @@
             $loggedIn = isset($_SESSION['email']);
             $emailValue = $loggedIn ? $_SESSION['email'] : '';
             $emailRequired = $loggedIn ? 'readonly' : 'required';
-            ?>
+        ?>
             <h2>Leave a Review</h2>
             <form action="" id="reviewForm">
                 <input type="hidden" name="product_id" value="<?php echo $product_id; ?>">
@@ -43,9 +45,9 @@
                     <label for="review">Your Review:</label>
                     <textarea class="form-control" id="review" name="review" rows="4" required></textarea>
                 </div>
-                <button type="submit" class="btn btn-primary">Submit Review</button>
+                <button type="button" class="btn btn-primary" id="submitReviewButton">Submit Review</button>
             </form>
-            <?php
+        <?php
         } else {
             echo "Invalid product ID.";
         }

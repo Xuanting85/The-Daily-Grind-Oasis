@@ -1,11 +1,10 @@
 <head>
     <?php include "includes/head.inc.php"; ?>
-    <link rel="stylesheet" href="css/products.css">
     <title>Products</title>
 </head>
 
 <body>
-    <?php include "includes/nav.inc.php"?>
+    <?php include "includes/nav.inc.php" ?>
     <div class="container mt-5">
         <h1 class="mb-4">Product Catalog</h1>
 
@@ -23,17 +22,16 @@
             $query = "SELECT * FROM tdgo.products";
             $result = mysqli_query($conn, $query);
             if ($result->num_rows > 0) {
-                while($row = $result->fetch_assoc()) {
+                while ($row = $result->fetch_assoc()) {
                     ?>
                     <div class="col-lg-4 col-md-6 mb-4">
                         <a href="productpage.php?product_id=<?php echo $row['product_id']; ?>" class="card-link">
                             <div class="card">
-                                <img src="./<?php echo $row["pimage"]?>" class="card-img-topm mx-auto" alt="Product Image" style="width: 50%;">
+                                <img src="./<?php echo $row["pimage"] ?>" class="card-img-top mx-auto" alt="Product Image" style="width: 50%;">
                                 <div class="card-body">
                                     <h5 class="card-title"><?php echo $row["pname"]; ?></h5>
                                     <p class="card-text">Price: $<?php echo $row["pprice"]; ?></p>
                                     <p class="card-text">Country of Origin: <?php echo $row["country_origin"]; ?></p>
-                                    <!-- Add more details as needed -->
                                 </div>
                             </div>
                         </a>
