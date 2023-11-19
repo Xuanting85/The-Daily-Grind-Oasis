@@ -152,12 +152,9 @@
                     ?>
                 </div>
 
-                <!--buttons-->
+                <!--button-->
                 <div class="justify-content-center text-center">
                     <button class="btn btn-medium btn-light rounded-pill" id="editAddressBtn" type="button" data-toggle="modal" data-target="#editAddressModal">Add/Edit Address</button>
-                </div>
-                <div class="justify-content-center pt-3">
-                    <button class="btn btn-danger btn-lg rounded-pill ml-1 w-100" id="deleteUserBtn" type="button" data-toggle="modal" data-target="#confirmationModal">Delete Account</button>
                 </div>
             </div>
 
@@ -194,10 +191,10 @@
 
                             // Prepare the statement:
                             $stmt = $conn->prepare("SELECT c.cart_id, c.email, c.cart_quantity, c.status, p.pname, p.pdescription, p.pprice, p.pimage, p.product_id "
-                                . "FROM tdgo.cart c "
-                                . "JOIN tdgo.products p ON c.product_id = p.product_id "
-                                . "WHERE c.email = ? "
-                                . "AND c.status = 'Purchased'");
+                                    . "FROM tdgo.cart c "
+                                    . "JOIN tdgo.products p ON c.product_id = p.product_id "
+                                    . "WHERE c.email = ? "
+                                    . "AND c.status = 'Purchased'");
                             $stmt->bind_param("s", $email);
                             $stmt->execute();
                             $result = $stmt->get_result();
@@ -218,11 +215,9 @@
                                 echo "</tbody>";
                                 echo "</table>";
                             } else {
-                                echo "<p>you have not made any purchase yet =)</p>";
+                                echo "<p>You have yet to make any purchases.</p>";
                                 echo "<br>";
-                                echo "<p>click here to view products</p>";
-                                echo "<br>";
-                                echo "<button href=\"products.php\" type=\"button\" class=\"addBtn btn btn-secondary mt-auto\">view products</button>";
+                                echo "<p>Click <a href=\"products.php\">here</a> to view products</p>";
                             }
                             $stmt->close();
                         }

@@ -36,6 +36,7 @@
     background-color: white;
     border: 1px solid #ccc; /* Adding a border for distinction */
     padding: 5px; /* Adjust padding as needed */
+    border-radius: 20px;
 }
 
 .card {
