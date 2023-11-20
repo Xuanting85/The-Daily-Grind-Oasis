@@ -1,12 +1,13 @@
 .container.mt-6 {
     max-width: 900px;
     margin: auto;
-    padding: 30px;
+    padding: 20px;
     background-color: #ffffff;
     border-radius: 8px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
     margin-top: 50px;
     margin-bottom: 50px;
+    overflow: hidden; /* Ensure the container doesn't expand beyond its specified height */
 }
 
 .container.mt-6 > form {
@@ -17,6 +18,7 @@
 /* Style form elements */
 .form-group {
     margin-bottom: 20px;
+    text-align: left;
 }
 
 label {
@@ -45,4 +47,14 @@ button {
 
 button:hover {
     background-color: #272a2c;
+}
+
+/* Height of reviews section with scrollbar */
+#reviewsSection {
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+.review-item {
+    text-align: left;
 }
