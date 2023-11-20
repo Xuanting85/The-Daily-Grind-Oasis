@@ -36,9 +36,9 @@
                         <input type="hidden" name="product_id" value="<?php echo $product_id; ?>">
                         <div class="form-group">
                             <label for="email">Your Email:</label>
-                            <input type="text" class="form-control" id="email" name="email"
+                            <input type="email" class="form-control" id="email" name="email"
                                    value="<?php echo $emailValue; ?>" <?php echo $emailRequired; ?>
-                                   placeholder="Enter your email address">
+                                   placeholder="Enter your email address" required>
                         </div>
                         <div class="form-group">
                             <label for="rating">Rating:</label>
