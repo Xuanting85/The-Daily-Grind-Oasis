@@ -2,7 +2,7 @@
     <?php include "includes/head.inc.php"; ?>
     <link rel="stylesheet" href="css/review.css">
     <script type="module" defer src="https://www.gstatic.com/firebasejs/10.6.0/firebase-app.js"></script>
-    <script type="module" defer src="https://www.gstatic.com/firebasejs/10.6.0/firebase-database.js"></script>
+    <script type="module" defer src="https://www.gstatic.com/firebasejs/10.6.0/firebase-firestore.js"></script>
     <script type="module" defer src="js/firebase-config.js"></script>
     <script type="module" defer src="js/review.js"></script>
 </head>
@@ -32,7 +32,7 @@
                 <section class="col-sm">
                     <h2>Leave a Review</h2>
                     <br>
-                    <form action="" id="reviewForm">
+                    <form id="reviewForm">
                         <input type="hidden" name="product_id" value="<?php echo $product_id; ?>">
                         <div class="form-group">
                             <label for="email">Your Email:</label>

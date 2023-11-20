@@ -43,7 +43,7 @@
                 </div>
             </section>
             <section class="col-sm">
-                <?php include "includes/enquiry.inc.php" ?>
+                <?php include "enquiry.php" ?>
             </section>
         </div>
     </main>

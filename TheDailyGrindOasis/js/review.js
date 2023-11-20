@@ -1,5 +1,6 @@
-import { firebaseApp } from './firebase-config.js';
+import { firebaseApp, firestore } from './firebase-config.js';
 import { getDatabase, ref, push, serverTimestamp, onValue } from 'https://www.gstatic.com/firebasejs/10.6.0/firebase-database.js';
+import { collection, addDoc, getDocs, where } from 'https://www.gstatic.com/firebasejs/10.6.0/firebase-firestore.js';
 
 function isFormValid() {
     // Add validation logic here
@@ -16,7 +17,7 @@ function isFormValid() {
 function submitReview() {
     // Check if the form is valid before proceeding
     if (!isFormValid()) {
-        //console.log('Please fill in all required fields.');
+        // console.log('Please fill in all required fields.');
         return;
     }
 
@@ -25,42 +26,47 @@ function submitReview() {
     var rating = document.getElementById('reviewForm').elements['rating'].value;
     var review = document.getElementById('reviewForm').elements['review'].value;
 
-    // Get a reference to the database service
-    var database = getDatabase(firebaseApp);
+    // Get a reference to the firestore service
+    var database = firestore;
 
     // Create a new review object with serverTimestamp
     var newReview = {
         email: email,
         rating: rating,
         review: review,
-        timestamp: serverTimestamp()
+        timestamp: serverTimestamp(),
+        product_id: product_id // Add the product_id to the review
     };
 
-    // Push the review to the database under the product_id node
-    push(ref(database, 'reviews/' + product_id), newReview)
+    // Add the review to the 'reviews' collection
+    addDoc(collection(database, 'reviews'), newReview)
             .then(() => {
-                //console.log('Review added successfully!');
+                // console.log('Review added successfully!');
                 // Clear form fields after form submission
                 document.getElementById('reviewForm').reset();
             })
-            .catch(error => {
-                //console.error('Error adding review: ', error);
+            .catch((error) => {
+                // console.error('Error adding review: ', error);
             });
 }
 
 function displayReviews(product_id) {
-    var database = getDatabase(firebaseApp);
-    var reviewsRef = ref(database, 'reviews/' + product_id);
+    var database = firestore;
+    var reviewsRef = collection(database, 'reviews');
 
-    // Listen for changes to the reviews node
-    onValue(reviewsRef, (snapshot) => {
+    // Query reviews for a specific product_id
+    const query = where('product_id', '==', product_id);
+    const reviewsQuery = query(reviewsRef, query);
+
+    // Listen for changes to the reviews collection
+    onSnapshot(reviewsQuery, (querySnapshot) => {
         // Clear existing reviews
         document.getElementById('reviewsSection').innerHTML = '';
 
         // Get reviews as an array
         var reviewsArray = [];
-        snapshot.forEach((childSnapshot) => {
-            reviewsArray.push(childSnapshot.val());
+        querySnapshot.forEach((doc) => {
+            reviewsArray.push(doc.data());
         });
 
         // Reverse the order of the array to display the latest review first
@@ -95,7 +101,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (isFormValid()) {
                 submitReview();
             } else {
-                //console.log('Please fill in all required fields.');
+                // console.log('Please fill in all required fields.');
             }
         });
     }
