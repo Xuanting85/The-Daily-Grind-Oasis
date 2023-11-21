@@ -1,6 +1,5 @@
 <head>
     <?php include "includes/head.inc.php"; ?>
-    <link rel="stylesheet" href="css/enquiry.css">
     <script type="module" defer src="https://www.gstatic.com/firebasejs/10.6.0/firebase-app.js"></script>
     <script type="module" defer src="https://www.gstatic.com/firebasejs/10.6.0/firebase-firestore.js"></script>
     <script type="module" defer src="js/firebase-config.js"></script>

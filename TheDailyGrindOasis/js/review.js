@@ -1,115 +1,101 @@
 import { firebaseApp, firestore } from './firebase-config.js';
-import { getDatabase, ref, push, serverTimestamp, onValue } from 'https://www.gstatic.com/firebasejs/10.6.0/firebase-database.js';
-import { collection, addDoc, getDocs, where } from 'https://www.gstatic.com/firebasejs/10.6.0/firebase-firestore.js';
+import { collection, addDoc, serverTimestamp, getDocs, query, where, orderBy } from 'https://www.gstatic.com/firebasejs/10.6.0/firebase-firestore.js';
 
-function isFormValid() {
-    // Add validation logic here
-    var email = document.getElementById('reviewForm').elements['email'].value;
-    var rating = document.getElementById('reviewForm').elements['rating'].value;
-    var review = document.getElementById('reviewForm').elements['review'].value;
+document.addEventListener('DOMContentLoaded', function () {
+    var reviewForm = document.getElementById('reviewForm');
+    var reviewsSection = document.getElementById('reviewsSection');
 
-    var emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+    // Function to retrieve and display reviews based on product ID
+    async function displayReviewsByProductId(product_id) {
+        // Clear existing content in reviewsSection
+        reviewsSection.innerHTML = '';
 
-    // Check if all required fields are filled and email is valid
-    return email.trim() !== '' && emailRegex.test(email) && rating.trim() !== '' && review.trim() !== '';
-}
+        // Get a reference to the firestore service
+        var database = firestore;
 
-function submitReview() {
-    // Check if the form is valid before proceeding
-    if (!isFormValid()) {
-        // console.log('Please fill in all required fields.');
-        return;
-    }
+        // Create a query to get reviews for a specific product, ordered by timestamp
+        var reviewsQuery = query(
+                collection(database, 'reviews'),
+                where('product_id', '==', product_id),
+                orderBy('timestamp', 'desc')
+                );
 
-    var product_id = document.getElementById('reviewForm').elements['product_id'].value;
-    var email = document.getElementById('reviewForm').elements['email'].value;
-    var rating = document.getElementById('reviewForm').elements['rating'].value;
-    var review = document.getElementById('reviewForm').elements['review'].value;
+        // Get the reviews
+        var reviewsSnapshot = await getDocs(reviewsQuery);
 
-    // Get a reference to the firestore service
-    var database = firestore;
-
-    // Create a new review object with serverTimestamp
-    var newReview = {
-        email: email,
-        rating: rating,
-        review: review,
-        timestamp: serverTimestamp(),
-        product_id: product_id // Add the product_id to the review
-    };
-
-    // Add the review to the 'reviews' collection
-    addDoc(collection(database, 'reviews'), newReview)
-            .then(() => {
-                // console.log('Review added successfully!');
-                // Clear form fields after form submission
-                document.getElementById('reviewForm').reset();
-            })
-            .catch((error) => {
-                // console.error('Error adding review: ', error);
-            });
-}
-
-function displayReviews(product_id) {
-    var database = firestore;
-    var reviewsRef = collection(database, 'reviews');
-
-    // Query reviews for a specific product_id
-    const query = where('product_id', '==', product_id);
-    const reviewsQuery = query(reviewsRef, query);
-
-    // Listen for changes to the reviews collection
-    onSnapshot(reviewsQuery, (querySnapshot) => {
-        // Clear existing reviews
-        document.getElementById('reviewsSection').innerHTML = '';
-
-        // Get reviews as an array
-        var reviewsArray = [];
-        querySnapshot.forEach((doc) => {
-            reviewsArray.push(doc.data());
-        });
-
-        // Reverse the order of the array to display the latest review first
-        reviewsArray.reverse();
-
-        // Loop through the reviews and append them to the reviewsSection
-        reviewsArray.forEach((reviewData) => {
+        // Loop through the reviews and append to reviewsSection
+        reviewsSnapshot.forEach(doc => {
+            var reviewData = doc.data();
             var reviewElement = document.createElement('div');
-            reviewElement.classList.add('review-item');
 
-            // Convert numerical rating to star icons
-            var stars = Array.from({length: reviewData.rating}, (_, index) => {
-                return '<i class="fas fa-star" style="color: #dcd48c;"></i>';
-            }).join('');
+            // Convert numeric rating to star icons
+            var ratingStars = '';
+            for (let i = 0; i < reviewData.rating; i++) {
+                ratingStars += '<i class="fas fa-star" style="color: #dcd48c;"></i>';
+            }
 
             reviewElement.innerHTML = `
+                <div class="review-item">
+                    <p class="rating"><strong>Rating:</strong> ${ratingStars}</p>
+                    <p class="comment"><strong>Review:</strong> ${reviewData.review}</p>
+                </div>
                 <hr>
-                <p><strong>Rating:</strong> ${stars}</p>
-                <p><strong>Review:</strong> ${reviewData.review}</p>
             `;
-            document.getElementById('reviewsSection').appendChild(reviewElement);
+            reviewsSection.appendChild(reviewElement);
         });
-    });
-}
+    }
 
-// Add an event listener to call displayReviews when the DOM is ready
-document.addEventListener('DOMContentLoaded', function () {
-    var submitButton = document.getElementById('submitReviewButton');
-    if (submitButton) {
-        submitButton.addEventListener('click', function () {
-            // Check form validation before calling submitReview
-            if (isFormValid()) {
-                submitReview();
-            } else {
-                // console.log('Please fill in all required fields.');
+    // Initial display of reviews (you may need to get the product_id dynamically)
+    // Example: displayReviewsByProductId('your_product_id');
+
+    // Check if product_id is available in the URL (you might need to adjust this based on your URL structure)
+    var product_id = window.location.search.split('product_id=')[1];
+
+    if (product_id) {
+        displayReviewsByProductId(product_id);
+    }
+
+    if (reviewForm) {
+        reviewForm.addEventListener('submit', async function (event) {
+            event.preventDefault();
+
+            try {
+                // Submit review
+                await submitReview();
+
+                // Display reviews after submission
+                displayReviewsByProductId(product_id);
+            } catch (error) {
+                console.error('Error submitting review:', error);
             }
         });
     }
 
-    // Check if the product_id is set in the URL
-    var urlParams = new URLSearchParams(window.location.search);
-    var product_id = urlParams.get('product_id');
-    if (product_id) {
-        displayReviews(product_id);
+    async function submitReview() {
+        var product_id = document.getElementById('reviewForm').elements['product_id'].value;
+        var email = document.getElementById('reviewForm').elements['email'].value;
+        var rating = document.getElementById('reviewForm').elements['rating'].value;
+        var review = document.getElementById('reviewForm').elements['content'].value;
+
+        // Get a reference to the firestore service
+        var database = firestore;
+
+        // Create a new review object with serverTimestamp
+        var newReview = {
+            product_id: product_id,
+            email: email,
+            rating: rating,
+            review: review,
+            timestamp: serverTimestamp()
+        };
+
+        // Add the review to the 'reviews' collection
+        await addDoc(collection(database, 'reviews'), newReview);
+
+        // Alert to user on form submission
+        window.alert('Review submitted successfully!');
+
+        // Clear form fields after submission
+        reviewForm.reset();
     }
 });

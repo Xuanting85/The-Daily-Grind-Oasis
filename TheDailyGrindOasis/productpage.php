@@ -1,13 +1,14 @@
 <head>
     <?php include "includes/head.inc.php"; ?>
-    <link rel="stylesheet" href="css/review.css">
-    <title>Product Detail</title>
+    <link rel="stylesheet" href="css/productpage.css">
+    <title>Product Details</title>
 </head>
 
 <body>
     <?php include "includes/nav.inc.php"; ?>
+    
     <main class="container">
-        <section class="mt-3 mx-3">
+        <section class="mt-3 mx-3" id="pDetails">
             <?php
             // Create database connection.
             $config = parse_ini_file('../../private/db-config.ini');
@@ -39,7 +40,7 @@
                             <img src="./<?php echo $product["pimage"]; ?>" class="img-fluid" alt="Product Image" style="width: 50%; display: block; margin: auto; margin-top: 50px; margin-bottom: 50px;">
                         </div>
                         <div class="col-lg-6" style="margin-top: 50px; margin-bottom: 50px;">
-                            <h1><strong><?php echo $product["pname"]; ?></strong></h1>
+                            <h1><strong><?php echo $product["pname"]; ?></strong></h1><br>
                             <p><strong>Description:</strong> <?php echo $product["pdescription"]; ?></p>
                             <p><strong>Price:</strong> $<?php echo $product["pprice"]; ?></p>
                             <p><strong>Country of Origin:</strong> <?php echo $product["country_origin"]; ?></p>

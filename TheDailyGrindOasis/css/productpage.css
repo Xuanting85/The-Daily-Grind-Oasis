@@ -1,0 +1,42 @@
+#pDetails {
+    padding: 0 1em;
+}
+
+.form-group > label {
+    font-weight: bold;
+}
+
+.form-control {
+    border: none !important;
+    background-color: #F1F1F1 !important;
+    border-radius: 1rem !important;
+}
+
+/* Reviews Portion */
+.row.text-center.mt-2 {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    margin-bottom: 50px;
+    overflow: hidden;
+}
+
+#reviewsSection {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+#reviewForm > .form-group {
+    margin-bottom: 20px;
+}
+
+.review-item {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.rating, .comment {
+    margin: 0;
+}
