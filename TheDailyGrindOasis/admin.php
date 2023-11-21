@@ -100,7 +100,8 @@
                                      <div class="md-form">
                                          <div class="form-group">
                                              <label for="acidity">Coffee Acidity:</label>
-                                             <input class="form-control" type="text" id="acidity" name="acidity" placeholder="Enter from 1 to 5 (1: Not acidic, 5: Very acidic)" required>
+                                             <input class="form-control" type="number" id="acidity" name="acidity" value='1' min='1' max='5' required>
+                                             <small class="form-text text-muted">Enter from 1 to 5 (1: Not acidic, 5: Very acidic)</small>
                                          </div>
                                      </div>
 
@@ -122,7 +123,8 @@
                                      <div class="md-form">
                                          <div class="form-group">
                                              <label for="strength">Coffee Strength:</label>
-                                             <input class="form-control" type="text" id="strength" name="strength" placeholder="Enter from 1 to 5 (1: Less caffeine, 5: More caffeine)" required>
+                                             <input class="form-control" type="number" id="strength" name="strength" value='1' min='1' max='5' required>
+                                             <small class="form-text text-muted">Enter from 1 to 5 (1: Less caffeine, 5: More caffeine)</small>
                                          </div>
                                      </div>
 
@@ -224,7 +226,8 @@
                                      <div class="md-form">
                                          <div class="form-group">
                                              <label for="uacidity">Coffee Acidity:</label>
-                                             <input class="form-control" type="text" id="uacidity" name="uacidity" required>
+                                             <input class="form-control" type="number" id="uacidity" name="uacidity" value='1' min='1' max='5' required>
+                                             <small class="form-text text-muted">Enter from 1 to 5 (1: Not acidic, 5: Very acidic)</small>
                                          </div>
                                      </div>
 
@@ -246,7 +249,8 @@
                                      <div class="md-form">
                                          <div class="form-group">
                                              <label for="ustrength">Coffee Strength:</label>
-                                             <input class="form-control" type="text" id="ustrength" name="ustrength" required>
+                                             <input class="form-control" type="number" id="ustrength" name="ustrength" value='1' min='1' max='5' required>
+                                             <small class="form-text text-muted">Enter from 1 to 5 (1: Less caffeine, 5: More caffeine)</small>
                                          </div>
                                      </div>
 
