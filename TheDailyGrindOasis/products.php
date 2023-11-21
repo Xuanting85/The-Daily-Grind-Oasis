@@ -27,8 +27,8 @@
                     <div class="col-lg-4 col-md-6 mb-4">
                         <a href="productpage.php?product_id=<?php echo $row['product_id']; ?>" class="card-link">
                             <div class="card">
-                                <img src="./<?php echo $row["pimage"] ?>" class="card-img-top mx-auto" alt="Product Image" style="width: 50%;">
-                                <div class="card-body">
+                                <img src="./<?php echo $row["pimage"] ?>" class="card-img-top mx-auto" alt="Product Image" style="width: 50%; margin-top: 10px;">
+                                <div class="card-body" style="height: 150px; overflow-wrap: break-word;">
                                     <h5 class="card-title"><?php echo $row["pname"]; ?></h5>
                                     <p class="card-text">Price: $<?php echo $row["pprice"]; ?></p>
                                     <p class="card-text">Country of Origin: <?php echo $row["country_origin"]; ?></p>
