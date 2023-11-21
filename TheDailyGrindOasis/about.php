@@ -36,8 +36,8 @@
             <section class="col-sm">
                 <h4>Locate us</h4>
                 <br>
-                <p>172 Ang Mo Kio Ave 8, Singapore 567739</p>
-                <div class="embed-responsive embed-responsive-16by9" style="height:380px;">
+                <address>172 Ang Mo Kio Ave 8, Singapore 567739</address>
+                <div class="embed-responsive embed-responsive-16by9 img-fluid" style="height:380px;">
                     <iframe width="600" height="450" style="border:0" loading="lazy" allowfullscreen 
                     src="https://www.google.com/maps/embed/v1/place?q=place_id:ChIJq6GwbekW2jERzeHWu0_lCz0&key=AIzaSyBh5WG0BrpB1ZSr2nYIE57QgwA7e7gcaRo"></iframe>
                 </div>

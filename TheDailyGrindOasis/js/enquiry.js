@@ -26,14 +26,15 @@ document.addEventListener('DOMContentLoaded', function () {
             email: email,
             category: category,
             question: question,
-            timestamp: serverTimestamp() // Use serverTimestamp here
+            timestamp: serverTimestamp() 
         };
 
         // Add the enquiry to the 'enquiries' collection
         addDoc(collection(database, 'enquiries'), newEnquiry)
                 .then(() => {
-                    // Enquiry added successfully, you can perform further actions
-                    console.log('Enquiry added successfully!');
+                    // Alert to user on form submission
+                    window.alert('Enquiry submitted successfully!');
+                    
                     // Clear form fields after submission
                     enquiryForm.reset();
                 })
