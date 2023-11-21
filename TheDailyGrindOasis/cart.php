@@ -71,7 +71,7 @@
                                                     </div>
                                                     <p class="card-text"><strong>Total Price:</strong> $<span id="totalPrice<?= $row['cart_id'] ?>"><?= number_format($totalPrice, 2) ?></span></p>
                                                     <form method="post" action="processCart.php">
-                                                        <input type="hidden" name="cart_id" value="<?= $row['cart_id'] ?>">
+                                                        <input type="hidden" name="cart_id" value="<?php echo $row['cart_id'] ?>">
                                                         <button type="submit" name="remove" class="btn btn-danger">Remove</button>
                                                     </form>
                                                 </div>
