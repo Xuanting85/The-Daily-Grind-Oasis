@@ -1,6 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-
 <head>
     <?php include "includes/head.inc.php"; ?>
     <link rel="stylesheet" href="css/register.css">
@@ -147,8 +144,7 @@
         }
 
         // Helper function to sanitize input
-        function sanitize_input($data)
-        {
+        function sanitize_input($data) {
             $data = trim($data);
             $data = stripslashes($data);
             $data = htmlspecialchars($data);
@@ -158,8 +154,8 @@
         /*
          * Helper function to write the member data to the DB
          */
-        function saveMemberToDB()
-        {
+
+        function saveMemberToDB() {
             global $fname, $lname, $email, $contact, $pwd_hashed, $errorMsg, $success;
             $user_type = "member";
 
@@ -190,5 +186,3 @@
 
     <?php include "includes/footer.inc.php"; ?>
 </body>
-
-</html>

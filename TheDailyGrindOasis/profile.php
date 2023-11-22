@@ -194,10 +194,12 @@
                                     . "FROM tdgo.cart c "
                                     . "JOIN tdgo.products p ON c.product_id = p.product_id "
                                     . "WHERE c.email = ? "
-                                    . "AND c.status = 'Purchased'");
+                                    . "AND c.status = 'Purchased' "
+                                    . "ORDER BY c.last_cart_update DESC");
                             $stmt->bind_param("s", $email);
                             $stmt->execute();
                             $result = $stmt->get_result();
+                            
                             if ($result->num_rows > 0) {
                                 echo "<table class='styled-table'>";
                                 echo "<thead><tr><th>Product</th><th>Email</th><th>Product Name</th><th>Product Description</th><th>Product Price</th><th>Cart Quantity</th></tr></thead>";

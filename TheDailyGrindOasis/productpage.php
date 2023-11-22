@@ -6,7 +6,7 @@
 
 <body>
     <?php include "includes/nav.inc.php"; ?>
-    
+
     <main class="container">
         <section class="mt-3 mx-3" id="pDetails">
             <?php
@@ -25,7 +25,10 @@
                 $product_id = $_GET['product_id'];
 
                 // Create a prepared statement to retrieve product details
-                $query = "SELECT * FROM tdgo.products WHERE product_id = ?";
+                $query = "SELECT p.*, c.cname 
+                          FROM tdgo.products p
+                          JOIN tdgo.category c ON p.category_id = c.category_id
+                          WHERE product_id = ?";
                 $stmt = $conn->prepare($query);
                 $stmt->bind_param("i", $product_id);
                 $stmt->execute();
@@ -47,6 +50,7 @@
                             <p><strong>Acidity:</strong> <?php echo $product["acidity"]; ?></p>
                             <p><strong>Strength:</strong> <?php echo $product["strength"]; ?></p>
                             <p><strong>Roast:</strong> <?php echo $product["roast"]; ?></p>
+                            <p><strong>Category:</strong> <?php echo $product["cname"]; ?></p>
 
                             <!-- Button for leaving a review -->
                             <form action="#reviewsSection" method="get" style="display: inline-block;">

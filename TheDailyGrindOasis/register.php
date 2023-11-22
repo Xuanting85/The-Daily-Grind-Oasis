@@ -1,6 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-
 <head>
     <?php include "includes/head.inc.php"; ?>
     <link rel="stylesheet" href="css/register.css">
@@ -69,5 +66,3 @@
 
     <?php include "includes/footer.inc.php"; ?>
 </body>
-
-</html>

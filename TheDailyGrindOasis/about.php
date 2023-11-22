@@ -5,7 +5,7 @@
 </head>
 
 <body>
-    <?php include "includes/nav.inc.php" ?>
+    <?php include "includes/nav.inc.php"; ?>
 
     <header class="mt-4">
         <h2>About Us</h2>
