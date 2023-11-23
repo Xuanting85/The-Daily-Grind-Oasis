@@ -39,10 +39,12 @@
             <ul class="d-flex navbar-nav">
                 <?php
                 if (isset($_SESSION["loggedin"]) && $_SESSION["loggedin"]) {
-                    if ($_SESSION["user_type"] == "member") {
+                    if ($_SESSION["user_type"] == "admin") {
+                        echo "<li class=\"nav-item\"><a class=\"nav-link\" href=\"cartAct.php\"><i class=\"fa-solid fa-chart-line\"></i>Cart Activity</a></li>";
+                    } else if ($_SESSION["user_type"] == "member") {
                         echo "<li class=\"nav-item\"><a class=\"nav-link\" href=\"cart.php\"><i class=\"fa-solid fa-cart-shopping icons\"></i>Cart</a></li>";
+                        echo "<li class=\"nav-item\"><a class=\"nav-link\" href=\"profile.php\"><i class=\"fa-regular fa-user\"></i>" . $_SESSION['user'] . "</a></li>";
                     }
-                    echo "<li class=\"nav-item\"><a class=\"nav-link\" href=\"profile.php\"><i class=\"fa-regular fa-user\"></i>" . $_SESSION['user'] . "</a></li>";
                     echo "<li class=\"nav-item\"><a class=\"nav-link\" href=\"logout.php\"><i class=\"fa-solid fa-right-to-bracket\"></i>Logout</a></li>";
                 } else {
                     echo "<li class=\"nav-item\"><a class=\"nav-link\" href=\"login.php\"><i class=\"fa-regular fa-user\"></i>Login / Signup</a></li>";

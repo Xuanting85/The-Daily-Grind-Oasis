@@ -8,6 +8,17 @@
     <?php include "includes/nav.inc.php"; ?>
 
     <?php
+    session_start();
+
+    if (!isset($_SESSION["loggedin"]) || !isset($_SESSION["user_type"]) || $_SESSION["loggedin"] !== true || $_SESSION["user_type"] !== "member") {
+        // user is not logged in or not logged in as a member, show warning message
+        include "forbiddenAccess.php";
+        exit();
+    }
+    ?>
+
+    <!-- ********************************************** Retrieve User Information and Address Details  ********************************************** -->
+    <?php
     global $fname, $lname, $email, $contact;
     $address = "";
 
@@ -19,7 +30,7 @@
     if ($conn->connect_error) {
         echo "Connection failed";
     } else {
-        // Prepare the statement:
+        // Prepare the statement to retrieve user information:
         $stmt = $conn->prepare("SELECT * FROM tdgo.oasis_members WHERE member_id=?;");
 
         // Bind & execute the query statement:
@@ -37,7 +48,7 @@
 
         $stmt = $conn->prepare("SELECT * FROM tdgo.address WHERE member_id=?;");
 
-        //shows address of members that got address, if dont have adddress it will display --
+        // Show address of members that got address, if dont have adddress it will display --
         $stmt->bind_param("s", $_SESSION['user_id']);
         $stmt->execute();
         $result = $stmt->get_result();
@@ -57,7 +68,7 @@
     $conn->close();
     ?>
 
-    <!-- ADD / EDIT ADDRESS ACTION block_num, street_name, unit_num, building_name, country, postal_code -->
+    <!-- ********************************************** Modal to Add or Edit Address  ********************************************** -->
     <div class="modal fade" id="editAddressModal" tabindex="-1" role="dialog" aria-labelledby="editAddressModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="alert">
             <div class="modal-content">
@@ -65,7 +76,6 @@
                     <h5 class="modal-title" id="editAddressModalLabel">Add / Edit Address</h5>
                 </div>
                 <div class="modal-body">
-                    <!-- FORM TAG -->
                     <form action="processAddress.php" method="post">
                         <div class="form-group">
                             <label for="block_num">Block Number</label>
@@ -101,9 +111,10 @@
         </div>
     </div>
 
-    <!-- USER PROFILE INTERFACE -->
+    <!-- User Profile Interface and Purchase History -->
     <main class="container-fluid">
-        <div class="row align-items-start">
+        <div class="row">
+            <!-- User Profile Details Column -->
             <div class="col-sm-3 profile-bg-color text-black text-center py-3">
                 <header>
                     <img src="images/user_avatar.png" alt="User Avatar" class="user-avatar">
@@ -158,10 +169,10 @@
                 </div>
             </div>
 
-            <!--user purchase hist-->
+            <!-- Purchase History -->
             <div class="col-sm-9 text-center mt-4">
                 <section id="purchase-history">
-                    <header>
+                    <header class="mb-4">
                         <h2>Purchase History</h2>
                     </header>
                     <div class="row text-left justify-content-center mt-3" id="productContainer">
@@ -199,23 +210,27 @@
                             $stmt->bind_param("s", $email);
                             $stmt->execute();
                             $result = $stmt->get_result();
-                            
+
                             if ($result->num_rows > 0) {
-                                echo "<table class='styled-table'>";
-                                echo "<thead><tr><th>Product</th><th>Email</th><th>Product Name</th><th>Product Description</th><th>Product Price</th><th>Cart Quantity</th></tr></thead>";
-                                echo "<tbody>";
                                 while ($row = $result->fetch_assoc()) {
-                                    echo "<tr>";
-                                    echo "<td><img src='" . $row['pimage'] . "' alt='Product Image' class='product-image' style='width: 20%;'></td>";
-                                    echo "<td>" . $row['email'] . "</td>";
-                                    echo "<td>" . $row['pname'] . "</td>";
-                                    echo "<td>" . $row['pdescription'] . "</td>";
-                                    echo "<td>" . $row['pprice'] . "</td>";
-                                    echo "<td>" . $row['cart_quantity'] . "</td>";
-                                    echo "</tr>";
+                                    ?>
+                                    <div class="card mb-3">
+                                        <div class="row g-0">
+                                            <div class="col-md-4">
+                                                <img src="<?= $row['pimage'] ?>" alt="Product Image" class="img-fluid product-image">
+                                            </div>
+                                            <div class="col-md-8">
+                                                <div class="card-body">
+                                                    <h4 class="card-title"><?= $row['pname'] ?></h4>
+                                                    <p class="card-text"><strong>Unit Price:</strong> <?= $row['pprice'] ?></p>
+                                                    <p class="card-text"><strong>Quantity:</strong> <?= $row['cart_quantity'] ?></p>
+                                                    <p class="card-text"><strong>Total Price:</strong> $<?= number_format($row['pprice'] * $row['cart_quantity'], 2) ?></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <?php
                                 }
-                                echo "</tbody>";
-                                echo "</table>";
                             } else {
                                 echo "<p>You have yet to make any purchases.</p>";
                                 echo "<br>";
