@@ -16,7 +16,7 @@
                     <p><a href="products.php">Our products</a></p>
                 </div>
             </div>
-            <div class="carousel-item">
+            <div class="carousel-item second-slide">
                 <img alt="Second slide" class="d-block w-100" src="images/coffee2.jpg">
                 <div class="carousel-caption d-none d-md-block">
                     <h2>Credits</h2>
